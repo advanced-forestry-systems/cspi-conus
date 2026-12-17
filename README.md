@@ -1,6 +1,6 @@
 # cspi-conus
 
-Composite Site Productivity Index (CSPI) for the conterminous United States — manuscript drafts, analytical chain, pipeline scripts, and outreach materials.
+Composite Site Productivity Index (CSPI) for the conterminous United States — analytical chain, pipeline scripts, and outreach materials.
 
 ## Citation
 
@@ -30,7 +30,6 @@ Weiskittel, A. R. (in preparation). Beyond site index: FIA's own classification 
 
 | Directory | Contents |
 |---|---|
-| `manuscript/` | v0.10 manuscript draft (md, docx) and v0.10k collaborator PPTX |
 | `analyses/` | Underlying CSV outputs for tables and figures |
 | `figures_v10/` | F1–F13b figures (PNG + PDF) |
 | `zenodo/` | Zenodo deposit metadata templates |
