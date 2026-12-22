@@ -1,6 +1,19 @@
 # asym_agb_analysis: BGI and asymptotic AGB code
 
-Scripts as run on OSC Cardinal (March to April 2026). No data included. Paths are absolute Cardinal paths and need repointing.
+No data included. **To compute BGI you do not need Cardinal:** use `compute_bgi.r` below. The other scripts are the March to April 2026 Cardinal versions and keep their absolute paths.
+
+## Compute BGI from public FIA data
+
+Needs R with `data.table`. Download `<ST>_TREE.csv`, `<ST>_PLOT.csv` and `<ST>_COND.csv` from https://apps.fs.usda.gov/fia/datamart/CSV/ into `fia/`, then:
+
+```
+FIA_DIR=fia FIA_PREFIX=ME_ OUT_DIR=output Rscript compute_bgi.r
+```
+
+Output is `output/plot_bgi.csv`. Use `BGI_B_mean` (Mg ha⁻¹ yr⁻¹). Tested on Maine: 3,225 plot records, median 3.41.
+
+Cautions: `AGB_max` is the 99th percentile within state and forest class, so values depend on which states are loaded. The Chapman-Richards rate is held positive, so declining subplots sit near zero. Coordinates are public (fuzzed and swapped).
+
 
 | File | Role |
 |---|---|
