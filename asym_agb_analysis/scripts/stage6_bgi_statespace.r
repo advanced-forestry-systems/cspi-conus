@@ -82,6 +82,8 @@ cat("  Live trees:", nrow(live), "\n")
 rm(tree_dt); gc()
 
 # Per-tree expansions
+# TPA_UNADJ expands to the four-subplot plot; x4 gives a per-subplot, per-acre basis
+live[, TPA_UNADJ := TPA_UNADJ * 4]
 live[, BA_tree  := (DIA^2) * 0.005454 * TPA_UNADJ]         # ft2/acre
 live[, AGB_tree := DRYBIO_AG * TPA_UNADJ / 2000 * 2.2417]  # Mg/ha
 
@@ -203,7 +205,7 @@ pairs[, `:=`(
   r1_log = pmin(pmax(AGB_1 / AGB_max, 0.001), 0.999),
   r2_log = pmin(pmax(AGB_2 / AGB_max, 0.001), 0.999)
 )]
-pairs[, alpha_logistic := -(1/dt) * log((r2_log * (1 - r1_log)) /
+pairs[, alpha_logistic := (1/dt) * log((r2_log * (1 - r1_log)) /
                                           (r1_log * (1 - r2_log)))]
 pairs[, c("r1_log","r2_log") := NULL]
 
