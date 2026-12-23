@@ -9,6 +9,8 @@ Recomputed at 135,272 plots that carry no site index training tree, one row per 
 - SITECLCD: Spearman −0.68 with BGI and 0.04 with ESI v7. Blocked R² is 0.29 for BGI, −0.06 for ESI, −0.03 for the composite and 0.53 for ESI and BGI together.
 - ESI and BGI: r = −0.31 pooled, 0.49 in the East and 0.61 in the West.
 - Asym and NPP: r = −0.05 (interval includes zero) in the East and 0.24 in the West.
+- Site index sources agree within regions and not in pooled data: ESI with SSURGO site index is −0.12 pooled, 0.55 East and 0.56 West.
+- Satellite NPP follows BGI and not ESI in pooled data (0.59 and −0.28). It follows both in the West (0.76 and 0.67) and neither clearly in the East.
 
 The mapped rasters did not use this table and are unchanged. Details are in `analyses/audit_20261223/`. Entries below are kept as history.
 

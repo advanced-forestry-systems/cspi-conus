@@ -21,12 +21,16 @@ Rasters were extracted again at US Forest Service FIA plots using the public (fu
 | `results/aud_t3a.csv` | Site class predicted from each measure and combination |
 | `results/aud_strata.csv` | Correlations by region, species, forest type and stand age |
 | `results/aud_pca.csv` | Principal components |
+| `results/aud_t2b.csv` | NRCS SSURGO site index against each measure, joined by map unit |
+| `results/aud_t2c.csv` | Base-age-invariant (GADA) site index against each measure |
+| `results/aud_npp_full.csv`, `aud_rs.csv` | Satellite productivity and Sentinel-2 indices against ESI and BGI |
+| `results/aud_pm.csv` | Means and correlations by parent material |
 | `results/join_audit.csv`, `duplication.csv`, `siteclcd_*.csv` | Audit of the retired table |
 | `results/reext*.csv` | Extraction counts and checks |
 | `figures/` | Site class and species figures |
 
-`scripts/reextract.R` and `scripts/reext_notrain.R` build the plot table, `scripts/audited_tables.R` makes the `aud_` tables and `scripts/figs.R` makes the figures. Paths point to OSC Cardinal. The plot-level table is not included.
+`scripts/reextract.R` and `scripts/reext_notrain.R` build the plot table, `scripts/audited_tables.R` makes the main `aud_` tables, `audited_ssurgo.R`, `audited_gada_parent_material.R` and `audited_sat.R` make the comparisons with other sources, and `scripts/figs.R` makes the figures. Paths point to OSC Cardinal. The plot-level table is not included.
 
 ## Limits
 
-Public coordinates are displaced, which adds noise to every raster value. BGI and Asym were fitted to FIA plots, so their agreement with FIA site class is not independent. SITECLCD is itself derived in part from site index. The SSURGO, base-age-invariant site index, parent material and satellite comparisons are not in this folder.
+Public coordinates are displaced, which adds noise to every raster value. BGI and Asym were fitted to FIA plots, so their agreement with FIA site class is not independent. SITECLCD is itself derived in part from site index. The parent material layer covers 47,280 of the plots, with no data in New England. The Sentinel-2 and GPP values (`aud_rs.csv`) match 7,438 plots, nearly all in the West. The ecoregion analysis was not rebuilt.
