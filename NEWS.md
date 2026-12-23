@@ -1,5 +1,21 @@
 # CSPI release history
 
+## Audit and correction (23 December 2026)
+
+The joined table behind the v0.10 to v0.12 plot-level results repeated plots (114,587 rows, 38,981 unique plot IDs). Random cross-validation and out-of-bag scores were inflated because copies of a plot fell on both sides of a split. Every result that used it is retired, including these statements below: BGI alone OOB R² 0.808 against ESI 0.751 for SITECLCD; the stand-age and East-West sign flips as reported; the base-age explanation of the SICOND result; and the claim that the composite agrees with SITECLCD better than its parts.
+
+Recomputed at 135,272 plots that carry no site index training tree, one row per plot, with 2° spatial blocks:
+
+- SITECLCD: Spearman −0.68 with BGI and 0.04 with ESI v7. Blocked R² is 0.29 for BGI, −0.06 for ESI, −0.03 for the composite and 0.53 for ESI and BGI together.
+- ESI and BGI: r = −0.31 pooled, 0.49 in the East and 0.61 in the West.
+- Asym and NPP: r = −0.05 (interval includes zero) in the East and 0.24 in the West.
+- Site index sources agree within regions and not in pooled data: ESI with SSURGO site index is −0.12 pooled, 0.55 East and 0.56 West.
+- Satellite NPP follows BGI and not ESI in pooled data (0.59 and −0.28). It follows both in the West (0.76 and 0.67) and neither clearly in the East.
+- The sign change with stand age is regional. Within the East and the West the ESI and BGI correlation is positive in every age class (0.38 to 0.70) and in 59 of 60 species groups.
+- Composite weights fitted by ecoregion predict SITECLCD better (blocked R² 0.60) than national weights (0.47) or equal weights (0.17).
+
+The mapped rasters did not use this table and are unchanged. Details are in `analyses/audit_20261223/`. Entries below are kept as history.
+
 ## v0.10g+ analytical chain published (14 June 2026)
 
 The v0.10g+ analytical chain (manuscript drafts, intermediate result tables, pipeline scripts, outreach materials, and documentation) is now archived at Zenodo as a companion to the data deposit. Concept DOI: 10.5281/zenodo.20693106. The data product remains at concept DOI 10.5281/zenodo.20515034.

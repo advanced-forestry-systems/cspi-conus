@@ -1,0 +1,26 @@
+item,value
+rows,114587
+fully identical duplicate rows,62945
+unique key,32980
+unique ID,38981
+unique key-ID pairs,39176
+keys with more than one ID,5027
+IDs with more than one key,184
+unique rows on key + measures,34937
+unique rows on key + FIA fields,43726
+unique rows on key + measures + FIA fields,46792
+keys with 1 row,16473
+keys with 2 to 5 rows,12624
+keys with 6 to 50 rows,3674
+keys with more than 50 rows,209
+rows held by keys with more than 50 rows,19890
+max rows per key,1734
+keys where rows = n_meas x n_fia (cross join signature),295
+keys with rows > 1,16507
+keys with more than one measure tuple,1947
+keys with more than one FIA tuple,8047
+keys with more than one SITECLCD,2375
+keys with more than one FORTYPCD,2187
+keys with more than one SPCD,524
+median measure tuples per key,1
+median FIA tuples per key,1

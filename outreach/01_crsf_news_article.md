@@ -1,3 +1,5 @@
+> **On hold, December 2026.** Numbers here comparing the productivity measures with each other or with FIA site class come from a joined table that repeated plots, and are retired. Do not circulate or cite them. Current values are in [`analyses/audit_20261223/`](../analyses/audit_20261223/README.md).
+
 # The Forest Service's own productivity classification disagrees with site index, new UMaine analysis shows
 
 *Draft news article for crsf.umaine.edu, approximately 650 words. Target audience: extension partners, state agencies, NGO collaborators, agency staff.*

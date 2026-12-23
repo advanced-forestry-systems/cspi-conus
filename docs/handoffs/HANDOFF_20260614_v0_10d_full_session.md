@@ -1,3 +1,5 @@
+> **On hold, December 2026.** Numbers here comparing the productivity measures with each other or with FIA site class come from a joined table that repeated plots, and are retired. Do not circulate or cite them. Current values are in [`analyses/audit_20261223/`](../../analyses/audit_20261223/README.md).
+
 # CSPI v0.10d session handoff — 14 June 2026 full state
 
 This document covers the entire session from the morning autopilot push through the GADA refit at midday. The headline outcome: a substantive Simpson paradox correction caught and triply confirmed before submission, leaving the manuscript in much stronger shape than v0.10 was.

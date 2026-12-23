@@ -1,3 +1,5 @@
+> **On hold, December 2026.** Numbers here comparing the productivity measures with each other or with FIA site class come from a joined table that repeated plots, and are retired. Do not circulate or cite them. Current values are in [`analyses/audit_20261223/`](../analyses/audit_20261223/README.md).
+
 # Stress test: v0.10g manuscript and the multilevel ecoregion finding
 
 *14 June 2026. Critical review before submission. Goal: identify what could fail under peer review or operational use, and what mitigation paths exist.*
