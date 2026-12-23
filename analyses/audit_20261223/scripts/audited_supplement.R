@@ -1,0 +1,46 @@
+# Audited manuscript tables, 2026-12-23. One row per CONUS FIA plot (latest forested visit since 2000, dominant condition), plots carrying no ESI training site tree.
+# Rebuilds Tables 1, 2, 2a, 3, 3a, sections 3.2 to 3.4, 3.7 and the age, forest type and disturbance strata. MODIS NPP (the paper's stated comparator) extracted here.
+# Correlation intervals: 500-draw bootstrap of 2 degree blocks. Aggregate output only.
+set.seed(20261223); suppressWarnings(suppressMessages({library(data.table);library(ranger);library(terra)}))
+W<-"/fs/scratch/PUOM0008/crsfaaron/rs_validation/stress_20261223"; S<-"/fs/scratch/PUOM0008/crsfaaron"; setwd(W)
+R<-fread("plt_reextract_nocoords.csv",colClasses=list(character="CN")); R[,in_train:=NULL]; R[,npp_v:=NULL]
+tr<-readRDS(file.path(S,"cspi_v7/cspi_v7_train.rds")); library(bit64); ids<-unique(as.character(tr$ID))
+st<-unique(fread("/users/PUOM0008/crsfaaron/FIA/ENTIRE_SITETREE.csv",select=c("CN","STATECD","UNITCD","COUNTYCD","PLOT"),colClasses=list(character="CN")))
+R<-merge(R,unique(st[CN%in%ids,.(STATECD,UNITCD,COUNTYCD,PLOT)])[,tn:=TRUE],by=c("STATECD","UNITCD","COUNTYCD","PLOT"),all.x=TRUE); R<-R[is.na(tn)]
+pl<-fread("/users/PUOM0008/crsfaaron/FIA/ENTIRE_PLOT.csv",select=c("CN","LAT","LON"),colClasses=list(character="CN")); R<-merge(R,pl[!duplicated(CN)],by="CN")
+r<-rast(file.path(S,"na30/conus_recovered/mod17a3hgf_npp_mean_2017_2023.tif")); R[,npp:=extract(r,project(vect(R[,.(LON,LAT)],geom=c("LON","LAT"),crs="EPSG:4326"),crs(r)))[,2]]; print(summary(R$npp))
+R[,b:=paste(floor(LAT/2),floor(LON/2))]; setnames(R,c("bgi_v","asym_v"),c("bgi","asym")); m<-c("esi","bgi","asym","npp"); R[,si:=fifelse(SICOND>0,SICOND*0.3048,NA_real_)]
+C<-R[complete.cases(R[,..m])]; cat("plots",nrow(R),"four measures",nrow(C),"\n")
+ci<-function(d,x,y,B=500){d<-d[is.finite(get(x))&is.finite(get(y))]; if(nrow(d)<100) return(NULL); s<-d[,.(n=.N,sx=sum(get(x)),sy=sum(get(y)),xx=sum(get(x)^2),yy=sum(get(y)^2),xy=sum(get(x)*get(y))),by=b]; M<-as.matrix(s[,-1]); rr<-function(z)(z[6]-z[2]*z[3]/z[1])/sqrt((z[4]-z[2]^2/z[1])*(z[5]-z[3]^2/z[1])); bs<-replicate(B,rr(colSums(M[sample(nrow(M),replace=TRUE),,drop=FALSE]))); data.table(x=x,y=y,n=nrow(d),blocks=nrow(M),r=rr(colSums(M)),lo=quantile(bs,.025,na.rm=TRUE),hi=quantile(bs,.975,na.rm=TRUE))}
+
+# Rebuilt supplement tables, 2026-12-23. Audited plot table, 2 degree blocks, aggregate output only.
+sf::sf_use_s2(FALSE)
+C<-R[complete.cases(R[,..m])]; C[,region:=fifelse(LON< -100,"West","East")]
+cd<-fread("/users/PUOM0008/crsfaaron/FIA/ENTIRE_COND.csv",select=c("PLT_CN","CONDID","STDSZCD","TRTCD1"),colClasses=list(character="PLT_CN")); C<-merge(C,cd[!duplicated(paste(PLT_CN,CONDID))],by.x=c("CN","CONDID"),by.y=c("PLT_CN","CONDID"),all.x=TRUE); cat("plots",nrow(C),"\n")
+pt<-vect(C[,.(LON,LAT)],geom=c("LON","LAT"),crs="EPSG:4326")
+pr<-rast(file.path(S,"cspi_v7/multidim_v6_geol/parent_material_30m_CONUS_4326.tif")); nm<-c("Residuum","Alluvial","Marine","Glacial","Colluvium","Eolian","Other","Organic","Volcanic","Lacustrine"); C[,pm:=nm[as.integer(as.character(extract(pr,pt,ID=FALSE)[[1]]))]]
+ec<-sf::st_read("/users/PUOM0008/crsfaaron/SiteIndex/NA_Eco_L3_WGS84.shp",quiet=TRUE); cat(names(ec),"\n"); p2<-sf::st_as_sf(C[,.(LON,LAT)],coords=c("LON","LAT"),crs=4326); ix<-sf::st_intersects(p2,sf::st_transform(ec,4326)); id<-vapply(ix,function(i) if(length(i)) i[1] else NA_integer_,1L); C[,l3:=trimws(as.character(ec$NA_L3CODE[id]))][,l3n:=as.character(ec$NA_L3NAME[id])]; cat("no ecoregion",mean(is.na(C$l3)),"\n")
+C[,dst:=fcase(is.na(DSTRBCD1)|DSTRBCD1==0,"None",DSTRBCD1>=10&DSTRBCD1<20,"Insect",DSTRBCD1>=20&DSTRBCD1<30,"Disease",DSTRBCD1>=30&DSTRBCD1<40,"Fire",DSTRBCD1>=40&DSTRBCD1<50,"Animal",DSTRBCD1>=50&DSTRBCD1<60,"Weather",DSTRBCD1==80,"Human",default="Other")]
+C[,trt:=fcase(is.na(TRTCD1)|TRTCD1==0,"None",TRTCD1==10,"Cutting",TRTCD1==20,"Site preparation",TRTCD1==30,"Artificial regeneration",TRTCD1==40,"Natural regeneration",TRTCD1==50,"Other",default="Other")]
+C[,sz:=c("Large","Medium","Small","","Nonstocked")[STDSZCD]]
+tab<-function(D,by,mn){k<-D[!is.na(get(by)),.N,by=by][N>=mn][[by]]; rbindlist(lapply(k,function(z){d<-D[get(by)==z]; q<-ci(d,"esi","bgi"); if(is.null(q)) return(NULL); cbind(d[,.(by=by,level=as.character(z),n=.N,west=mean(region=="West"),esi=mean(esi),bgi=mean(bgi),asym=mean(asym),npp=mean(npp),cspi=mean(cspi),sitecl=mean(SITECLCD[SITECLCD%in%1:7]))],q[,.(blocks,r,lo,hi)])}))}
+s1<-rbind(tab(C,"STATECD",500),tab(C,"l3",500),tab(C,"dst",100),tab(C,"trt",100),tab(C,"sz",100),tab(C,"pm",100)); s1<-merge(s1,unique(C[!is.na(l3),.(level=l3,l3n)])[!duplicated(level)][,by:="l3"],by=c("by","level"),all.x=TRUE); fwrite(s1,"sup_strata.csv")
+s2<-rbindlist(lapply(c("East","West"),function(g) rbind(tab(C[region==g],"dst",100),tab(C[region==g],"trt",100),tab(C[region==g],"sz",100),tab(C[region==g],"pm",100))[,region:=g])); fwrite(s2,"sup_strata_region.csv")
+C[,j:=ifelse(is.na(l3),NA,paste(l3,dst,sep="|"))]; s3<-tab(C[dst!="None"],"j",100); fwrite(s3,"sup_joint.csv")
+# composite weighting, SITECLCD held out in 2 degree blocks
+D<-C[SITECLCD%in%1:7&!is.na(l3)]; D[,`:=`(zE=as.numeric(scale(esi)),zB=as.numeric(scale(bgi)),zA=as.numeric(scale(asym)),l3f=factor(l3),pmf=factor(fifelse(is.na(pm),"None",pm)))]; D[,eq:=(zE+zB+zA)/3]
+y<-D$SITECLCD; r2<-function(p) c(1-sum((y-p)^2)/sum((y-mean(y))^2),sqrt(mean((y-p)^2))); P<-list(); for(v in c("eq_lm","free_lm","reg_lm","l3_lm","free_rf","l3_rf","pm_rf")) P[[v]]<-numeric(nrow(D))
+f0<-SITECLCD~zE+zB+zA
+for(k in 1:5){t<-D$sb!=k; A<-D[t]; B<-D[!t]; P$eq_lm[!t]<-predict(lm(SITECLCD~eq,A),B); g0<-lm(f0,A); P$free_lm[!t]<-predict(g0,B); q<-predict(g0,B); for(g in c("East","West")){w<-B$region==g; q[w]<-predict(lm(f0,A[region==g]),B[w])}; P$reg_lm[!t]<-q
+ q<-predict(g0,B); for(z in unique(B$l3)){a<-A[l3==z]; w<-B$l3==z; if(nrow(a)>=200) q[w]<-predict(lm(f0,a),B[w])}; P$l3_lm[!t]<-q
+ P$free_rf[!t]<-predict(ranger(f0,A,num.trees=300,num.threads=8,seed=1),B)$predictions; P$l3_rf[!t]<-predict(ranger(update(f0,.~.+l3f),A,num.trees=300,num.threads=8,seed=1,respect.unordered.factors="order"),B)$predictions; P$pm_rf[!t]<-predict(ranger(update(f0,.~.+pmf),A,num.trees=300,num.threads=8,seed=1,respect.unordered.factors="order"),B)$predictions}
+cw<-rbindlist(lapply(names(P),function(v){z<-r2(P[[v]]); u<-unique(D$b); L<-split(seq_len(nrow(D)),D$b); se<-vapply(L,function(i) sum((y[i]-P[[v]][i])^2),0); s0<-vapply(L,function(i) sum((y[i]-P$free_rf[i])^2),0); bs<-replicate(500,{i<-sample(length(L),replace=TRUE); 100*(sqrt(sum(se[i])/sum(s0[i]))-1)}); data.table(model=v,n=nrow(D),r2_block=z[1],rmse=z[2],pct_vs_free_rf=100*(z[2]/sqrt(mean((y-P$free_rf)^2))-1),lo=quantile(bs,.025),hi=quantile(bs,.975))})); fwrite(cw,"sup_composite.csv")
+# stand-age by region and full age table with means
+C[,age:=cut(STDAGE,c(-1,20,40,60,80,100,150,2000),labels=c("0-20","21-40","41-60","61-80","81-100","101-150",">150"))]; s4<-rbind(tab(C,"age",100)[,region:="All"],tab(C[region=="East"],"age",100)[,region:="East"],tab(C[region=="West"],"age",100)[,region:="West"]); fwrite(s4,"sup_age.csv")
+cat("== strata\n"); print(s1[,.(by,level,l3n=substr(l3n,1,38),n,w=round(west,2),esi=round(esi,1),bgi=round(bgi,2),asym=round(asym),npp=round(npp,3),cspi=round(cspi,2),sc=round(sitecl,2),r=round(r,2),lo=round(lo,2),hi=round(hi,2))],nrows=300)
+cat("== region\n"); print(s2[,.(region,by,level,n,esi=round(esi,1),bgi=round(bgi,2),r=round(r,2),lo=round(lo,2),hi=round(hi,2))],nrows=200); cat("== joint\n"); print(s3[,.(level,n,blocks,r=round(r,2),lo=round(lo,2),hi=round(hi,2))],nrows=200); cat("== composite\n"); print(cw); cat("== age\n"); print(s4[,.(region,level,n,esi=round(esi,1),bgi=round(bgi,2),r=round(r,2),lo=round(lo,2),hi=round(hi,2))],nrows=60)
+# Figure 5
+library(ggplot2); G<-rbind(fread("aud_t2b.csv")[y%in%c("esi","bgi"),.(src="NRCS SSURGO site index",y,set,r,lo,hi)],fread("aud_t2c.csv")[y%in%c("esi","bgi"),.(src="Base-age-invariant site index",y,set,r,lo,hi)],fread("aud_npp_full.csv")[,.(src="MODIS net primary productivity",y=x,set,r,lo,hi)],rbindlist(lapply(c("Pooled","East","West"),function(g){d<-if(g=="Pooled") C else C[region==g]; rbind(ci(d,"si","esi"),ci(d,"si","bgi"))[,.(src="FIA site index",y,set=g,r,lo,hi)]})))
+fwrite(G,"sup_fig5.csv"); print(G[src=="FIA site index"]); G[,src:=factor(src,levels=c("FIA site index","Base-age-invariant site index","NRCS SSURGO site index","MODIS net primary productivity"))][,ms:=factor(y,levels=c("esi","bgi"),labels=c("Mapped site index","Mapped biomass growth"))][,set:=factor(set,levels=c("West","East","Pooled"))]
+pp<-ggplot(G,aes(r,set,colour=ms))+geom_vline(xintercept=0,linetype=2,colour="#1a3d28",linewidth=.4)+geom_linerange(aes(xmin=lo,xmax=hi),position=position_dodge(width=.5),linewidth=.8)+geom_point(position=position_dodge(width=.5),size=2.2)+facet_wrap(~src,ncol=2)+scale_colour_manual(values=c("Mapped site index"="#c9731a","Mapped biomass growth"="#1b7a4b"),name=NULL)+labs(x=expression(paste("Correlation, ",italic(r))),y=NULL)+theme_bw(base_size=10)+theme(panel.grid.minor=element_blank(),strip.background=element_rect(fill="#e6efe7",colour="#1a3d28"),strip.text=element_text(face="bold",colour="#1a3d28"),axis.text=element_text(colour="#22332a"),legend.position="top")
+ggsave("fig5_region.png",pp,width=7,height=4.8,dpi=300,device=ragg::agg_png); cat("SUPP DONE\n")

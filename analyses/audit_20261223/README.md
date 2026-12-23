@@ -25,12 +25,19 @@ Rasters were extracted again at US Forest Service FIA plots using the public (fu
 | `results/aud_t2c.csv` | Base-age-invariant (GADA) site index against each measure |
 | `results/aud_npp_full.csv`, `aud_rs.csv` | Satellite productivity and Sentinel-2 indices against ESI and BGI |
 | `results/aud_pm.csv` | Means and correlations by parent material |
+| `results/sup_strata.csv`, `sup_strata_region.csv`, `sup_age.csv` | Correlations by state, ecoregion, disturbance, treatment, stand size, parent material and stand age, pooled and by region |
+| `results/sup_species_ft_region.csv` | Species and forest type groups within East and West |
+| `results/sup_composite.csv` | Composite weighting, national against ecoregion |
 | `results/join_audit.csv`, `duplication.csv`, `siteclcd_*.csv` | Audit of the retired table |
 | `results/reext*.csv` | Extraction counts and checks |
 | `figures/` | Site class and species figures |
 
 `scripts/reextract.R` and `scripts/reext_notrain.R` build the plot table, `scripts/audited_tables.R` makes the main `aud_` tables, `audited_ssurgo.R`, `audited_gada_parent_material.R` and `audited_sat.R` make the comparisons with other sources, and `scripts/figs.R` makes the figures. Paths point to OSC Cardinal. The plot-level table is not included.
 
+## Main point
+
+The national correlation between mapped site index and biomass growth is negative (−0.31), and nearly all of its variation by species, stand age and disturbance is regional. Within the East and the West the correlation is positive in 59 of 60 species groups and in every stand age class. Seven ecoregions in the Great Plains and Texas remain negative.
+
 ## Limits
 
-Public coordinates are displaced, which adds noise to every raster value. BGI and Asym were fitted to FIA plots, so their agreement with FIA site class is not independent. SITECLCD is itself derived in part from site index. The parent material layer covers 47,280 of the plots, with no data in New England. The Sentinel-2 and GPP values (`aud_rs.csv`) match 7,438 plots, nearly all in the West. The ecoregion analysis was not rebuilt.
+Public coordinates are displaced, which adds noise to every raster value. BGI and Asym were fitted to FIA plots, so their agreement with FIA site class is not independent. SITECLCD is itself derived in part from site index. The parent material layer covers 47,280 of the plots, with no data in New England. The Sentinel-2 and GPP values (`aud_rs.csv`) match 7,438 plots, nearly all in the West.

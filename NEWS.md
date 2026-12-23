@@ -11,6 +11,8 @@ Recomputed at 135,272 plots that carry no site index training tree, one row per 
 - Asym and NPP: r = −0.05 (interval includes zero) in the East and 0.24 in the West.
 - Site index sources agree within regions and not in pooled data: ESI with SSURGO site index is −0.12 pooled, 0.55 East and 0.56 West.
 - Satellite NPP follows BGI and not ESI in pooled data (0.59 and −0.28). It follows both in the West (0.76 and 0.67) and neither clearly in the East.
+- The sign change with stand age is regional. Within the East and the West the ESI and BGI correlation is positive in every age class (0.38 to 0.70) and in 59 of 60 species groups.
+- Composite weights fitted by ecoregion predict SITECLCD better (blocked R² 0.60) than national weights (0.47) or equal weights (0.17).
 
 The mapped rasters did not use this table and are unchanged. Details are in `analyses/audit_20261223/`. Entries below are kept as history.
 
