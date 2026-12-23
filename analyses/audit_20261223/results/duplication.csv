@@ -1,0 +1,11 @@
+item,value
+rows,114587
+unique ID,38981
+unique key,32980
+unique LAT-LON,32980
+unique esi-bgi pairs,34937
+rows with SITECLCD 1-7 and esi and bgi,63310
+unique ID in that set,12209
+IDs with more than one SITECLCD value,2653
+max rows per ID,2432
+median rows per ID,2

@@ -1,0 +1,5 @@
+in_train,region,plots,three_measures,siteclass,median_invyr
+FALSE,East,88237,82703,88237,2020
+FALSE,West,58034,53039,58034,2017
+TRUE,East,21637,20686,21637,2020
+TRUE,West,696,605,696,2001

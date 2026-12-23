@@ -6,19 +6,25 @@ Composite Site Productivity Index (CSPI) for the conterminous United States — 
 
 If you use any of the CSPI data products or analytical chain, please cite:
 
-Weiskittel, A. R. (in preparation). Beyond site index: FIA's own classification system disagrees with site index but agrees with a multi-dimensional composite of forest productivity at 30 m across the conterminous United States. Forest Ecology and Management.
+Weiskittel, A. R. (in preparation). Beyond site index: mapped biomass growth follows FIA site class more closely than mapped site index, and forest productivity measures do not substitute for one another across North America.
+
+## December 2026 audit
+
+The table behind the earlier plot-level results repeated plots: 114,587 rows held 38,981 unique plot IDs. Those results are retired and were recomputed at 135,272 US Forest Service FIA plots, one row per plot. The earlier claim that the composite recovers FIA site class better than its parts did not hold; biomass growth and site index together do better. The mapped rasters are unchanged. See [`analyses/audit_20261223/`](analyses/audit_20261223/README.md).
 
 ## Data releases
 
 | Version | DOI | Contents |
 |---|---|---|
-| Concept (parent record) | [10.5281/zenodo.20515034](https://doi.org/10.5281/zenodo.20515034) | All CSPI versions |
+| Concept, v1 and v2 | [10.5281/zenodo.20515034](https://doi.org/10.5281/zenodo.20515034) | v1.0.0 and v2.0.0 |
+| Concept, v3 | [10.5281/zenodo.20763196](https://doi.org/10.5281/zenodo.20763196) | v3.0.0 and v3.1.0 |
 | v1.0.0 | [10.5281/zenodo.20515035](https://doi.org/10.5281/zenodo.20515035) | SICOND-target v3 and v4 surfaces |
 | v2.0.0 | [10.5281/zenodo.20663652](https://doi.org/10.5281/zenodo.20663652) | 1 km ESI v6 surface + MOD17A3HGF NPP at 500 m + documentation |
 | **v3.0.0** | **[10.5281/zenodo.20763197](https://doi.org/10.5281/zenodo.20763197)** | **Asym v9 corrective surface at 30 m (forest-masked and unmasked), parent material 30 m CONUS overlay, trained ranger model object, release notes** |
-| Analytical chain v1.0.0 | [10.5281/zenodo.20693106](https://doi.org/10.5281/zenodo.20693106) | All analysis CSVs and supplementary tables |
+| v3.1.0 | [10.5281/zenodo.20960462](https://doi.org/10.5281/zenodo.20960462) | See the record. The manuscript draft in it carries retired results |
+| Analytical chain v1.0.0 | [10.5281/zenodo.20693106](https://doi.org/10.5281/zenodo.20693106) | Analysis CSVs and supplementary tables. The plot-level comparisons in it are retired |
 
-## v3.0.0 deposit contents (most recent release)
+## v3.0.0 deposit contents
 
 - `ASYM_V9_CONUS_30m_fm.tif` (forest-masked, 6.7 GB): headline product for existing forest assessment. Hansen tree cover 2000 ≥ 30% definition.
 - `ASYM_V9_CONUS_30m.tif` (unmasked, 13 GB): for reforestation planning. Non-forest pixels carry model-estimated potential mature carrying capacity given local environmental conditions.
@@ -30,8 +36,9 @@ Weiskittel, A. R. (in preparation). Beyond site index: FIA's own classification 
 
 | Directory | Contents |
 |---|---|
-| `analyses/` | Underlying CSV outputs for tables and figures |
-| `figures_v10/` | F1–F13b figures (PNG + PDF) |
+| `analyses/audit_20261223/` | Current plot-level results, scripts and figures |
+| `analyses/` (other folders) | Earlier CSV outputs; plot-level comparisons are retired |
+| `figures_v10/` | F1–F13b figures (PNG + PDF) from the retired table |
 | `zenodo/` | Zenodo deposit metadata templates |
 
 ## License

@@ -1,3 +1,5 @@
+> **On hold, December 2026.** Numbers here comparing the productivity measures with each other or with FIA site class come from a joined table that repeated plots, and are retired. Do not circulate or cite them. Current values are in [`analyses/audit_20261223/`](../analyses/audit_20261223/README.md).
+
 # Toward a robust unified CONUS site productivity measure: synthesis and recommendations
 
 *14 June 2026. Aaron R. Weiskittel, CRSF, University of Maine. A strategic synthesis of the CSPI v0.10d analytic chain. For stakeholder briefings, collaborator integration discussions, and follow-on funding proposals.*
