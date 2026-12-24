@@ -1,5 +1,7 @@
 > **On hold, December 2026.** Numbers here comparing the productivity measures with each other or with FIA site class come from a joined table that repeated plots, and are retired. Do not circulate or cite them. Current values are in [`analyses/audit_20261223/`](analyses/audit_20261223/README.md).
 
+> **Known limits, December 2026.** Asym v9 has values on 34% of forest area and 16% of land area, because it was predicted only where the parent material overlay has a class. Coverage is near zero in New England, New Jersey, Kentucky, Illinois and Indiana. The file described below as forest-masked holds the same values as the unmasked file.
+
 # NEWS for CSPI v3.0.0
 
 Composite Site Productivity Index, conterminous United States.

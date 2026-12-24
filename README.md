@@ -26,7 +26,9 @@ The table behind the earlier plot-level results repeated plots: 114,587 rows hel
 
 ## v3.0.0 deposit contents
 
-- `ASYM_V9_CONUS_30m_fm.tif` (forest-masked, 6.7 GB): headline product for existing forest assessment. Hansen tree cover 2000 ≥ 30% definition.
+> **Known limits, December 2026.** Asym v9 has values on 34% of forest area and 16% of land area, because it was predicted only where the parent material overlay has a class. Coverage is near zero in New England, New Jersey, Kentucky, Illinois and Indiana. The file labeled forest-masked is not masked: its values match the unmasked file at every one of 17.2 million pixels compared. See [`v9_coverage_state.csv`](analyses/audit_20261223/results/v9_coverage_state.csv).
+
+- `ASYM_V9_CONUS_30m_fm.tif` (6.7 GB): labeled forest-masked (Hansen tree cover 2000 ≥ 30%) but identical in value to the unmasked file.
 - `ASYM_V9_CONUS_30m.tif` (unmasked, 13 GB): for reforestation planning. Non-forest pixels carry model-estimated potential mature carrying capacity given local environmental conditions.
 - `parent_material_30m_CONUS_4326.tif`: gSSURGO 10-class overlay (Residuum, Alluvial, Marine, Glacial, Colluvium, Eolian, Other, Organic, Volcanic, Lacustrine).
 - `m_asym_v9_v3stack.rds`: trained ranger random forest model, OOB R² = 0.836.
@@ -43,7 +45,7 @@ The table behind the earlier plot-level results repeated plots: 114,587 rows hel
 
 ## License
 
-All data products are CC-BY-4.0. Code is MIT. See `LICENSE` (when added).
+All data products are CC-BY-4.0. Code is MIT. See `LICENSE`.
 
 ## Acknowledgments
 
