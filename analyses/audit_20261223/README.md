@@ -28,6 +28,7 @@ Rasters were extracted again at US Forest Service FIA plots using the public (fu
 | `results/sup_strata.csv`, `sup_strata_region.csv`, `sup_age.csv` | Correlations by state, ecoregion, disturbance, treatment, stand size, parent material and stand age, pooled and by region |
 | `results/sup_species_ft_region.csv` | Species and forest type groups within East and West |
 | `results/sup_composite.csv` | Composite weighting, national against ecoregion |
+| `results/v9_coverage_state.csv` | Share of land and forest area with an Asym v9, parent material and composite value, by state (areas in million ha) |
 | `results/join_audit.csv`, `duplication.csv`, `siteclcd_*.csv` | Audit of the retired table |
 | `results/reext*.csv` | Extraction counts and checks |
 | `figures/` | Site class and species figures |
@@ -40,4 +41,4 @@ The national correlation between mapped site index and biomass growth is negativ
 
 ## Limits
 
-Public coordinates are displaced, which adds noise to every raster value. BGI and Asym were fitted to FIA plots, so their agreement with FIA site class is not independent. SITECLCD is itself derived in part from site index. The parent material layer covers 47,280 of the plots, with no data in New England. The Sentinel-2 and GPP values (`aud_rs.csv`) match 7,438 plots, nearly all in the West.
+Public coordinates are displaced, which adds noise to every raster value. BGI and Asym were fitted to FIA plots, so their agreement with FIA site class is not independent. SITECLCD is itself derived in part from site index. SSURGO site index comes from many published curves with mixed base ages. The parent material layer covers 47,280 of the plots, with no data in New England. The Sentinel-2 and GPP values (`aud_rs.csv`) match 7,438 plots, nearly all in the West.
