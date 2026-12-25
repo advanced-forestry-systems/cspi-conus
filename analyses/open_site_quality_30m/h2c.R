@@ -1,0 +1,3 @@
+# soil gaps at sites filled from the 250 m SoilGrids layers of h2s.sh
+suppressMessages({library(data.table);library(terra)}); s<-readRDS("h2.rds"); for(v in c("sand_0_5","soc_0_5","bdod_0_5","cec_0_5","nitrogen_0_5","phh2o_0_5")) for(cc in c("US","CA")){ r<-rast(paste0("agg/",if(cc=="US")"conus" else "canada","_",v,"_fill.tif")); for(k in c(v,paste0(v,"_30"))){ i<-which(s$cn==cc&!is.finite(s[[k]])); if(length(i)) set(s,i,k,extract(r,cbind(s$lon[i],s$lat[i]))[,1]) } }
+print(s[,.(sites=.N,soil=round(mean(is.finite(sand_0_5)&is.finite(sand_0_5_30)),4)),by=prov]); print(s[cn=="US"&lon< -123,.(n=.N,soil=mean(is.finite(sand_0_5)))]); saveRDS(s,"h2.rds"); cat("H2C_DONE\n")
