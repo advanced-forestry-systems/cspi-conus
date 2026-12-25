@@ -1,0 +1,4 @@
+# Released pair: height increment at 17.3 m plus increment relative to species. Same scoring as r4.R, reusing its held-out predictions.
+source("lib.R"); options(width=190); L<-readLines("r4.R"); O<-readRDS("rt/r4.rds"); arm<-c("HGI","INC17","MULT"); i1<-grep("^bb<-function",L); i2<-grep("R4A_DONE",L); x<-L[i1:i2]; x<-sub('ft(c("INC10","MULT"))','ft(c("INC17","MULT"))',x,fixed=TRUE); x<-gsub("INC10 and MULT","INC17 and MULT",x); x<-gsub("rt/inc_","rt/pair_",x); x<-gsub("arm<-c(","armx<-c(",x,fixed=TRUE); eval(parse(text=x))
+cmp<-function(E,p,q,g) {h<-bb(E[[p]],E[[q]],g); data.table(pair=p,against=q,change=h[1],lo=h[2],hi=h[3])}
+y<-L[(i2+1):length(L)]; y<-sub('ft(c("zINC10","zMULT"))','ft(c("zINC17","zMULT"))',y,fixed=TRUE); y<-gsub("INC10 and MULT","INC17 and MULT",y); y<-gsub("rt/inc_","rt/pair_",y); y<-sub('cat(b,P,"\\n") }','print(cbind(b,P,cmp(E,"INC17 and MULT","INC17",C$blk))) }',y,fixed=TRUE); eval(parse(text=y)); cat("R5_DONE\n")
