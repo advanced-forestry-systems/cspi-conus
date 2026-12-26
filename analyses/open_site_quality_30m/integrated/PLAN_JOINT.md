@@ -1,0 +1,8 @@
+# Joint GADA for height and biomass. Written 26 Dec 2026, 7 am, before any result.
+Idea (Aaron). Height growth depends little on density and carries the site signal; biomass growth depends on density. Fitted together, height should fix the site value and biomass the density effect.
+J1  one site value X per plot in both equations: height k = exp(k0h + X), biomass k = exp(k0b + L X). All parameters, L included, fitted at once by marginal likelihood. Height data are those of GHI, biomass data those of GBI. No species term, no age.
+J2  two site values per plot, correlated, each helped by the other. Its two maps are JH (height) and JB (biomass).
+Trees on a plot are not independent, so height likelihood is multiplied by w (1, 0.3, 0.1, 0.03). w is chosen on the training sites of fold 1 by how well the site value from the first period agrees with separate height and biomass site values from the third period, which shares no visit with it.
+Tests on held-out areas, original folds: height growth (all trees) against GHI, survivor biomass growth against GBI; US and Canada, species unknown and known.
+Rule. J1 (one layer) replaces both GHI and GBI if none of the eight intervals (height against GHI, biomass against GBI) lies above 0. J2 replaces the pair if none lies above 0 and at least two lie below 0. If J1 and J2 both pass, J1 is taken because it is one layer. A form that passes is then confirmed on fresh 2 degree cells and 5 degree blocks.
+Reported beside it: agreement between periods for height alone, biomass alone and joint; density exponents separate and joint; correlation of residuals of height and biomass in the same period (assumed zero in the fit, although biomass is computed from height).

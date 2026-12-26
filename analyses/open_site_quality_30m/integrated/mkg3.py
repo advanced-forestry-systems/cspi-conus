@@ -1,0 +1,5 @@
+s=open('sf/g2.c').read()
+s=s.replace('SEXP gs2(','SEXP gs3(',1).replace('SEXP X0_,','SEXP X0_,SEXP mo_,',1).replace('*X0=REAL(X0_)','*X0=REAL(X0_),*mo=REAL(mo_)',1)
+a,b=s.split('SEXP gs3',1)
+for u,v in (('T0+8*a,xx)','T0+8*a,xx+mo[j])'),('T0+8*a,bx)','T0+8*a,bx+mo[j])'),('T0+8*a,x)','T0+8*a,x+mo[j])'),('T0+8*a,x+d)','T0+8*a,x+mo[j]+d)'),('T0+8*a,x-d)','T0+8*a,x+mo[j]-d)')): assert u in b,u; b=b.replace(u,v)
+open('sf/g3.c','w').write(a+'SEXP gs3'+b)

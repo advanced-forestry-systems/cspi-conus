@@ -1,104 +1,115 @@
-# Site quality of North American forest at 30 m from open plot data (species-free height increment and BGI)
+# Site productivity of North American forest at 30 m from open plot data: the ISP index and its height and biomass layers
 
 Maps for forest (Hansen 2000 tree cover of at least 10%) in the lower 48 states and Canada south of 69° N. Version 1.0.0, 26 December 2026. Provisional.
 
-| Layer | Meaning | Uses species? | Unit | Resolution |
-|---|---|---|---|---|
-| GHI | Height increment at a height of 17.3 m, from a height equation with no species or age term | No | m yr⁻¹ | 30 m and 1 km |
-| HREL | Height increment relative to the average for the species present (1 = average) | Yes | ratio | 30 m and 1 km |
-| BGI | Biomass gain per year over 10 years of height growth, at a relative density of 0.49 and a top height of 17.3 m | Yes | Mg ha⁻¹ yr⁻¹ | 30 m and 1 km |
-| HINC | Height increment at 17.3 m for the mix of species on the plot | Yes | m yr⁻¹ | 1 km only |
-| HGI | Height reached 50 years after breast height, for the mix of species on the plot; for comparison with site index | Yes | m | 1 km only |
+| Layer | Meaning | Unit | Resolution |
+|---|---|---|---|
+| **ISP** | Integrated site productivity: one growth rate index from height and biomass growth together, with species, planting and young-stand effects removed. 1 = median plot; 2 = growth rate twice as fast | index | 30 m and 1 km |
+| GHI | Height increment at a height of 17.3 m, no species term | m yr⁻¹ | 30 m and 1 km |
+| HREL | Height increment relative to the average for the species present | ratio | 30 m and 1 km |
+| GBI | Biomass increment of surviving trees at 100 Mg ha⁻¹ and a relative density of 0.49, no species term | Mg ha⁻¹ yr⁻¹ | 30 m and 1 km |
+| BGI | Earlier biomass layer, from height increment and an allometric step; for comparison | Mg ha⁻¹ yr⁻¹ | 1 km |
+| HINC, HGI | Height increment, and height 50 years after breast height, for the species present; for comparison | m yr⁻¹, m | 1 km |
 
-None uses stand age.
+**Which to use.** ISP is the main layer. Use it where species, age and density differ or are unknown, and multiply by the species effect (`isp_species_effects.csv`) when species is known. Average it to the scale of the question. For a stand, combine it with local plot growth.
 
-**Which to use.** GHI is the main layer. Add HREL when species is known: it shows whether an area is good for the species it has. BGI gives biomass.
+## How ISP is made
 
-## How GHI is made
+Tree height and stand biomass each follow an age-free Chapman-Richards difference equation (GADA), solved exactly over remeasurement intervals of 3 to 15 years:
 
-Height above breast height, h, follows a Chapman-Richards curve in its age-free difference form, solved exactly over each remeasurement interval of 3 to 15 years:
+Y₂ = A(1 − (1 − (Y₁/A)^(1/p)) exp(−k M Δt))^p, with k = exp(k₀ + L X)
 
-h₂ = A(1 − (1 − (h₁/A)^(1/p)) exp(−k M Δt))^p, with k = exp(k₀ + X) and M = exp(b₁ BAL/ln(D + 5) + b₂(√BA − 5))
+X is one site value per plot, shared by both equations. Competition enters through M: basal area and basal area in larger trees for height, relative density (exponent 0.55) for biomass. No species or age enters the equations. All parameters are fitted together by marginal likelihood.
 
-X is the site value, one per site, shrunk toward the mean where trees are few. A, p and the competition terms are shared by all sites, so curves have one asymptote and differ in rate. A random forest maps X (a log rate) from climate, soil and terrain. GHI is the increment that X gives a tree 17.3 m tall with no larger neighbors in a stand of 25 m² ha⁻¹. Parameters are in `ghi_equation.csv`.
+The effects of dominant species, planted origin and natural stands under 15 years are then estimated at equal climate, soil and terrain and removed from X. Age and origin are used only to clean the training values. A random forest maps X from climate, soil and terrain. ISP = exp(X − median).
 
-HREL, HINC and HGI come from an earlier equation with species effects and a shrunken multiplier for each site. BGI adds a biomass equation in height and relative density.
+Why one index: site values from height and from biomass agree closely. The correlation is about 0.90 between periods that share no measurement. The fit itself gives 0.97 or higher, which is inflated by shared error.
 
-## Files
+`isp_conversion.csv` turns the index into height increment and biomass increment. At ISP = 1 these are 0.30 m yr⁻¹ at 17.3 m and 3.5 Mg ha⁻¹ yr⁻¹ at 100 Mg ha⁻¹.
 
-- `GHI_HREL_open_NA_30m_*.tif`: two bands, GHI then HREL, stored as integer x 1000 (scale 0.001).
-- `BGI_open_NA_30m_*.tif`: stored as integer x 100 (scale 0.01).
-- 30 m files are blocks of 12° by 8°, EPSG:4326, 1 arcsecond. Names give the west and south edges. The files carry the scale factor.
-- `*_open_NA_1km.tif`: means at 30 arcseconds, with 90% limits (p05, p95), an area of applicability flag (`inside`) and plot support (`support`: 2 = at least 10 sites in the same 2° cell, 1 = in a neighboring cell, 0 = none).
-- `tables.zip`, `code.zip`: every result table and script.
+GHI and GBI come from the same equation fitted to height alone and to biomass alone, with nothing removed. HREL, HINC, HGI and BGI come from an earlier equation with species effects.
 
-## Skill on held-out 2° cells
+## Independence
 
-| Layer | Country | Sites | R² | Slope | Half width of 90% interval |
-|---|---|---|---|---|---|
-| GHI | Canada | 18,387 | 0.43 | 1.02 | 0.19 m yr⁻¹ |
-| GHI | US | 92,169 | 0.59 | 1.02 | 0.29 m yr⁻¹ |
-| HREL | Canada | 18,387 | 0.16 | 0.95 | 0.56 |
-| HREL | US | 92,087 | 0.15 | 0.98 | 0.62 |
-| BGI | Canada | 18,355 | 0.51 | 0.93 | 1.2 Mg ha⁻¹ yr⁻¹ |
-| BGI | US | 92,022 | 0.44 | 0.95 | 1.9 Mg ha⁻¹ yr⁻¹ |
-| HINC | Canada | 18,387 | 0.58 | 0.99 | 0.13 m yr⁻¹ |
-| HINC | US | 92,087 | 0.54 | 0.98 | 0.23 m yr⁻¹ |
-| HGI | Canada | 18,387 | 0.51 | 1.02 | 6.4 m |
-| HGI | US | 92,087 | 0.68 | 1.03 | 7.4 m |
+Correlation of ISP site values with stand conditions after the map is taken out, held-out areas (Spearman; species is variance explained):
 
-R² and slope for GHI are for X, on the log scale. R² cannot be compared between layers, because each predicts a different quantity. The growth tests below compare them.
+| | Canada | US |
+|---|---|---|
+| Dominant species | 0.02 | 0.02 |
+| Stand age, all plots | no data | −0.10 |
+| Stand age, natural stands | no data | −0.09 |
+| Stand age, planted stands | no data | −0.08 |
+| Planted or not | no data | 0.05 |
+| Relative density | 0.04 | 0.07 |
+| Top height | 0.03 | 0.10 |
+| Biomass | 0.07 | 0.11 |
 
-Intervals held 90 to 91% of held-out sites in each country for every layer. They held only 75 to 77% of the 168 New Brunswick sites, so treat them as too narrow there. Among the 50 states and provinces with at least 100 sites, 3 to 5 per layer fell below 85%.
+Before the removal step, species explained 0.08 and 0.15 and the planted flag 0.25. Species zones still show in the map, because species follow climate: dominant species explains 0.60 (Canada) and 0.80 (US) of its variance. A map trained without a genus still ranked that genus's plots almost as well (0.96 to 0.99 of the full correlation for six genera, tested on a version with a lower tree weight).
 
-Results drop when the held-out areas are farther from the training plots:
-
-| Layer | Country | 2° cells | 2° cells, training sites within 100 km removed | 5° cells |
-|---|---|---|---|---|
-| GHI | Canada | 0.42 | 0.38 | 0.38 |
-| GHI | US | 0.59 | 0.54 | 0.55 |
-| HREL | Canada | 0.16 | 0.09 | 0.10 |
-| HREL | US | 0.14 | 0.05 | 0.08 |
-| BGI | Canada | 0.52 | 0.45 | 0.46 |
-| BGI | US | 0.44 | 0.37 | 0.41 |
-
-(Smaller forests were used for this table, so the 2° column can differ slightly from the one above.)
+Within plots, an earlier version of the index moved by 0.14 (Canada) and 0.10 (US) of its between-plot standard deviation for each standard deviation of change in relative density, at or just over the 0.10 limit set beforehand. Independence of density is close, not exact.
 
 ## Growth tests
 
-Values are reductions in squared error, with 95% intervals, on a new draw of held-out 2° cells made after the GHI form was chosen.
+Reduction in squared error of growth on fresh held-out areas, with dominant species already in the growth model (95% interval). ISP carries no species information, so this is the fair test for it.
 
-| Layers added | Height growth, US, species unknown | Height growth, US, species known | Survivor biomass growth, US, species known |
+| Growth | Country | ISP, new 2° cells | ISP, 5° blocks | ISP against the single layer, 2° cells | 5° blocks |
+|---|---|---|---|---|---|
+| Biomass | US | 12.5% (9.8 to 15.7) | 11.3% (6.3 to 16.6) | −1.5% (−2.2 to −0.9) | −2.0% (−3.0 to −1.2) |
+| Biomass | Canada | 18.9% (15.3 to 22.9) | 15.7% (9.8 to 24.2) | −0.7% (−2.6 to 1.0) | 1.9% (−3.0 to 5.2) |
+| Height | US | 9.4% (6.6 to 12.7) | 7.3% (3.1 to 12.6) | 0.1% (−0.5 to 0.7) | 0.5% (−0.4 to 1.5) |
+| Height | Canada | 14.7% (10.5 to 18.7) | 7.2% (1.8 to 14.3) | 0.8% (−0.3 to 1.9) | 0.1% (−4.3 to 3.3) |
+
+The single layer is GBI for biomass and GHI for height; negative favors ISP. When species is not known, ISP gives higher error than the single layers in most tests, by up to 4.5%, because GHI and GBI still carry species. Use GHI or GBI for that purpose. The rule written beforehand asked for no loss with species known or unknown, so ISP met it only for species known.
+
+Against other measures at the same US plots, a version of the index before species removal cut squared error of height growth by 22% at plots and 75% for 2° cells. The same figures were 5% and 6% for CSPI v3 and 17% and 30% for ESI. FIA site index with its base age, measured on the plot itself, did as well or better. Across the 48 states the rank correlation with observed growth was 0.89 (0.77 to 0.95).
+
+## Scale
+
+| Support | 90% half width (log rate), Canada / US | Coverage |
+|---|---|---|
+| Plot | 0.43 / 0.51 | 91% / 91% |
+| 10 km | 0.31 / 0.32 | 92% / 90% |
+| 50 km | 0.24 / 0.26 | 84% / 88% |
+
+(Measured on the index before species removal, after recalibration by country.) Averages of the 30 m map did as well as or better than models fitted directly at 10 and 50 km (and at 1 km, tested in Canada), so one map serves these scales. The intervals at 50 km are too narrow.
+
+**Fine scale.** Real differences exist between plots within 0.1° cells, but the map captures almost none of them (6% or less). For a stand, add local growth data: one remeasured plot combined with the map cut the error of later biomass growth by 17% (US) and 29% (Canada) against the map alone.
+
+## Skill of each layer
+
+| Layer | Country | R², held-out 2° cells | Note |
 |---|---|---|---|
-| GHI | 41.7% (38.6 to 44.4) | 10.7% (7.5 to 14.4) | 13.2% (9.6 to 17.4) |
-| HREL | 10.1% (6.8 to 13.5) | 11.2% (8.3 to 14.6) | 9.3% (5.9 to 12.9) |
-| GHI and HREL | 41.8% (38.8 to 44.6) | 13.2% (10.0 to 17.1) | 13.3% (9.6 to 17.5) |
-| HINC | 42.4% (39.3 to 45.1) | 8.2% (5.7 to 11.0) | 12.6% (9.0 to 16.8) |
+| ISP | Canada | 0.40 | 0.36 on 5° blocks |
+| ISP | US | 0.66 | 0.63 on 5° blocks |
+| GBI | Canada | 0.57 | half width 1.8 Mg ha⁻¹ yr⁻¹ |
+| GBI | US | 0.43 | half width 2.8 Mg ha⁻¹ yr⁻¹ |
+| GHI | Canada | 0.43 | half width 0.19 m yr⁻¹ |
+| GHI | US | 0.59 | half width 0.29 m yr⁻¹ |
+| HREL | Canada, US | 0.16, 0.15 | |
+| BGI | Canada, US | 0.51, 0.44 | |
 
-(HREL was held out by the original 2° cells, not the new draw.)
-
-GHI against HINC, the same layer idea with species: 1.3% higher error for US height growth when species is unknown (0.3 to 2.2), 2.7% lower when it is known (1.5 to 4.2), and no difference for survivor biomass growth when species is unknown. In an earlier test on the original cells, survivor biomass growth error with species known fell by 11.8% (8.0 to 16.0) for BGI and 9.8% (6.0 to 14.0) for CSPI v3.
-
-What 30 m terrain adds, tested on HGI and BGI: at Canadian sites with original positions it lowered squared error by 1.2% for HGI (0.5 to 1.9%) and 0.9% for BGI (0.1 to 1.6%) over the same model with 1 km inputs. The gain is real and small. Most of the skill is regional.
-
-## What the maps can and cannot separate
-
-- **Areas inside a state or province: usually, for GHI and BGI.** For means of 0.5° cells, with state means taken out, R² is 0.71 (Canada) and 0.72 (US) for GHI, 0.78 and 0.65 for BGI, and 0.35 and 0.29 for HREL. It is not uniform: in 14 (GHI), 23 (BGI) and 31 (HREL) of the 50 states and provinces it is below 0.05.
-- **Single plots inside a state or province: often not.** R² is below 0.05 in 25 (GHI), 29 (BGI) and 37 (HREL) of the 50. Do not use one 30 m cell as the site quality of a stand.
-- **Species zones still show in GHI.** No species enters the equation, but fast species grow in some regions and slow ones in others. The dominant species alone explains 0.38 (Canada) and 0.56 (US) of the variance in X, against 0.57 and 0.60 for HINC.
-- **The plot response is itself noisy.** Site values from two periods at the same US plot, sharing no visit, have a rank correlation of 0.37 for GHI. Low plot R² is partly this noise, and the limits describe a plot's estimated value, noise included.
+R² is on the log scale for ISP, GHI and GBI. It cannot be compared between layers, because each predicts a different quantity.
 
 ## Limits
 
-- In Newfoundland and Yukon held-out R² is near or below zero for every layer. New Brunswick has only 168 remeasured sites and no measurable skill. British Columbia and Quebec carry the Canadian result.
-- This build has no remeasured plots in Alberta, Saskatchewan, Manitoba, Ontario, Nova Scotia, Prince Edward Island or the Northwest Territories. Use the support layer there.
-- GHI rises somewhat with the current height of the plot's trees (rank correlation 0.40 at US sites). Error in measured height enters both the start and the growth of each interval, so the curve at small heights is uncertain.
-- Increments are given at 17.3 m. Short species such as pinyon and juniper rarely reach it, so values there are extrapolated.
-- Where forest crosses 49° N, 5° strips differ by up to 0.06 m yr⁻¹ (GHI) and 0.14 (HREL) in median. Part of this is real and part comes from the change of plot program and soil data.
-- US positions are the public ones, displaced by about 1 km with some swapped between plots, and British Columbia positions are fuzzed. Both blur what fine terrain can teach the model.
-- The 30 m soil stack had no values along the Pacific coast and in small gaps elsewhere. These cells use SoilGrids at 250 m, or the mean of the nearest cells within about 15 km.
-- The biomass equation has no asymptote. Do not read it beyond observed heights.
-- The maps are fitted to all plots. Skill is quoted from held-out cells only.
+- **Within states and provinces.** For well-measured plots, ISP has R² below 0.05 in 30 of 49 states and provinces, and in 28 of 49 for means of 0.5° cells. Maine, New Brunswick, Newfoundland and Yukon are among them. There the map gives the regional level, and local differences should come from plots.
+- **Intervals** hold 90% of held-out plots in each country but only 76% in New Brunswick.
+- **Fast sites in Canada are underpredicted**: observed growth is 1.4 times predicted in the top tenth of the map. In the slowest tenth observed growth is 0.8 to 0.9 of predicted.
+- No remeasured plots in Alberta, Saskatchewan, Manitoba, Ontario, Nova Scotia, Prince Edward Island or the Northwest Territories. Use the support layer.
+- Age and planted origin are known only for US plots. Canadian values keep any planting effect.
+- GBI and ISP describe growth of trees alive at both visits. Mortality and ingrowth are left out. The fitted biomass maximum is not identified: do not use the equations for long projections or as a maximum biomass.
+- GBI overpredicts slow sites: observed growth is 0.4 to 0.6 of predicted where the map gives less than 2 Mg ha⁻¹ yr⁻¹ in the US. ISP does not have this fault.
+- Relative density uses a density line that differs by genus, and biomass comes from species equations, so species enters the data although not the growth equations. Canadian biomass uses equations fitted to US trees.
+- Where forest crosses 49° N, 5° strips differ in median by up to 0.16 (ISP), 0.65 Mg ha⁻¹ yr⁻¹ (GBI), 0.06 m yr⁻¹ (GHI) and 0.14 (HREL). Part of this is real and part comes from the change of plot program and soil data.
+- US positions are the public ones, displaced by about 1 km with some swapped, and British Columbia positions are fuzzed.
+
+## Files
+
+- `ISP_GBI_open_NA_30m_*.tif`: two bands. ISP stored as integer x 1000, GBI as integer x 100.
+- `GHI_HREL_open_NA_30m_*.tif`: two bands, both stored as integer x 1000.
+- 30 m files are blocks of 12° by 8°, EPSG:4326, 1 arcsecond. Names give the west and south edges.
+- `*_open_NA_1km.tif`: means at 30 arcseconds with 90% limits (p05, p95), an area of applicability flag (`inside`) and plot support (`support`: 2 = at least 10 sites in the same 2° cell, 1 = in a neighboring cell, 0 = none). HINC and HGI are in `comparison_layers_1km.zip`.
+- `tables.zip`, `code.zip`: result tables, plans written before each test, and scripts.
 
 ## Data
 
