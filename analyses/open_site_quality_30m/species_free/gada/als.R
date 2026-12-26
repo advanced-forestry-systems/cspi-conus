@@ -1,0 +1,5 @@
+# ALLS rebuilt per fold with r6.R fit1 (copied), to do the same checks as the GADA forms
+source("hx.R"); al<-copy(PP$al); setorder(al,sid); dt<-list(ALLS=al); fm<-list(ALLS=y~s(lm,k=8)+bal_d+sba)
+fit1<-function(n,tr){ z<-copy(dt[[n]]); i<-z$sid%in%tr; z[,lm:=lh]; for(it in 1:2){ m<-bam(fm[[n]],family=fam,data=z[i],weights=w/mean(w),method="fREML",discrete=TRUE,nthreads=NT,drop.unused.levels=FALSE); z[,p0:=pmax(as.numeric(predict(m,newdata=z,type="response",discrete=TRUE)),.01)]; if(it==1) z[,lm:=log(h1+pmin(p0,1.5)*yrs/2)] }
+ z[,e:=pmax(-3,pmin(6,(y-p0)/p0))]; g<-z[,.(n=.N,raw=sum(y)/sum(p0),rel=pmax(.05,pmin(4,sum(y)/sum(p0))),v=var(e)),by=sid]; q<-g[sid%in%tr]; sw<-q[n>1&is.finite(v),weighted.mean(v,n-1)]; sb<-max(var(q[n>=min(5,quantile(q$n,.75))]$rel)-sw*mean(1/q[n>=min(5,quantile(q$n,.75))]$n),1e-3); k<-sw/sb; mu<-q[,weighted.mean(rel,n/(n+k))]; g[,`:=`(r=n/(n+k),val=mu+n/(n+k)*(rel-mu))]; list(g=g,p0=z$p0,k=k,mu=mu) }
+R<-lapply(1:5,function(k){ m<-fit1("ALLS",unique(al[fold!=k]$sid)); cat(k,"k",m$k,"mu",m$mu,"\n"); m }); saveRDS(R,"sf/gada/M_ALLS.rds"); cat("ALS_DONE\n")
