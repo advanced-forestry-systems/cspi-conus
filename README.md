@@ -39,6 +39,7 @@ The table behind the earlier plot-level results repeated plots: 114,587 rows hel
 | Directory | Contents |
 |---|---|
 | `analyses/audit_20261223/` | Current plot-level results, scripts and figures |
+| `analyses/open_site_quality_30m/` | ISP, a joint height and biomass site productivity index for North America from open plot data: plans, scripts, tests and red team |
 | `analyses/` (other folders) | Earlier CSV outputs; plot-level comparisons are retired |
 | `figures_v10/` | F1–F13b figures (PNG + PDF) from the retired table |
 | `zenodo/` | Zenodo deposit metadata templates |

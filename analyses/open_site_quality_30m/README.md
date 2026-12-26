@@ -1,5 +1,7 @@
 # Site productivity of North American forest at 30 m from open plot data: the ISP index and its height and biomass layers
 
+> **Being replaced, 26 December 2026.** The Canadian draft maps described here had elevation stored as zero in whole 1° tiles over about a third of Canadian forest. A wall-to-wall version with complete elevation, more plots and all land in North America is being built in [`wall_to_wall/`](wall_to_wall/). The within-plot density, local-plot and 0.90 correlation figures below are corrected in [`integrated/RED_TEAM.md`](integrated/RED_TEAM.md).
+
 Maps for forest (Hansen 2000 tree cover of at least 10%) in the lower 48 states and Canada south of 69° N. Version 1.0.0, 26 December 2026. Provisional.
 
 | Layer | Meaning | Unit | Resolution |
