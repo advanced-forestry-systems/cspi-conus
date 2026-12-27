@@ -1,11 +1,11 @@
 #!/bin/bash
 #SBATCH -A PUOM0008
-#SBATCH -J zen6
+#SBATCH -J zen7
 #SBATCH -N 1 -n 2
 #SBATCH --mem=9G
 #SBATCH -t 18:00:00
 #SBATCH -o logs/%x_%j.log
-cd /fs/scratch/PUOM0008/crsfaaron/na_site_open30_20261225; if [ "$1" != only ]; then python3 up6.py || exit 1; (cd deposit && sha256sum $(ls | grep -v SHA256) > ../SUMS.new && mv ../SUMS.new SHA256SUMS.txt); fi
+cd /fs/scratch/PUOM0008/crsfaaron/na_site_open30_20261225; if [ "$1" != only ]; then python3 up7.py || exit 1; (cd deposit && sha256sum $(ls | grep -v SHA256) > ../SUMS.new && mv ../SUMS.new SHA256SUMS.txt); fi
 python3 - <<'P' || exit 1
 import json,os,urllib.request
 t=open(os.path.expanduser('~/.zenodo_token')).read().strip(); A='https://zenodo.org/api/deposit/depositions'; s=json.load(open('zen_state.json')); assert s['id']==25636210

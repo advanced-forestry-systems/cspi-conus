@@ -1,0 +1,9 @@
+# E0: base table for the extrapolation tests (sites, regions, filled predictors), and quick facts. No coordinates printed.
+suppressMessages({library(data.table);library(ranger);library(terra);library(RANN)}); O<-"rt3/extrap/"; dir.create(paste0(O,"maps"),recursive=TRUE,showWarnings=FALSE)
+M<-readRDS("model6.rds"); K<-readRDS("sf/k5_cv.rds"); S<-K$S; P<-K$P; I<-readRDS("isp_sites6.rds"); A<-setdiff(names(I),c("sid","blk","fold")); cat("vv:",M$v,"\nA:",A,"\nISP_q",M$ISP_q,"ref",M$ref,"\n"); print(S[,.N,by=.(cn,src)])
+S[,st:=fifelse(cn=="CA",as.character(prov),sub("^US ([0-9]+) .*","\\1",site))]; print(S[,.N,by=.(cn,st)][order(cn,-N)],nrows=90)
+D<-merge(S[,c("sid","cn","st","src","dom","grp","lat","lon","blk","fold",unique(c(M$v,A))),with=FALSE],P[is.finite(val),.(sid,p_cv=p,val,r)],by="sid"); miss<-D[,lapply(.SD,function(x) sum(is.na(x))),.SDcols=A]; print(t(miss)); print(D[!complete.cases(D[,..A]),.N,by=.(cn,src)])
+sv<-c("sand_0_5","soc_0_5","bdod_0_5","cec_0_5","nitrogen_0_5","phh2o_0_5"); for(k in sv) D[is.na(get(paste0(k,"_30"))),(paste0(k,"_30")):=get(k)]
+for(n in c("tpc","elev_30","elev_90","slope_30")) if(n%in%names(D)) cat(n,D[is.na(get(n)),.N],"\n"); i<-which(is.na(D$tpc)); if(length(i)){ r90<-rast("agg/conus_elev_90.tif"); r90w<-rast("wall/stk/elev90.tif"); u<-as.matrix(D[i,.(lon,lat)]); us<-D$cn[i]=="US"&D$st[i]!="2"&D$lat[i]<49; z<-rep(NA_real_,length(i)); z[us]<-extract(r90,u[us,,drop=FALSE])[,1]; if(any(!us)){ u2<-u[!us,,drop=FALSE]; z[!us]<-extract(r90w,u2)[,1] }; D[i,tpc:=elev_30-z]; cat("tpc filled",sum(is.finite(z)),"of",length(i),"\n") }
+cat("complete now",sum(complete.cases(D[,..A])),"of",nrow(D),"\n"); saveRDS(D,paste0(O,"base.rds"),compress=FALSE)
+v<-vect(path.expand("~/SiteIndex/NA_Eco_L3_WGS84.shp")); print(names(v)); print(head(as.data.frame(v),3)); print(unique(as.data.frame(v)$NA_L1NAME)); cat("E0_DONE\n")

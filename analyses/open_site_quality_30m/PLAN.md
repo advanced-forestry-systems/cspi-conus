@@ -1,5 +1,5 @@
 # Open-data 30 m site quality maps (HGI, BGI): plan, written 25 Dec 2026 before any fit
-Data: US Forest Service FIA (public coordinates; frozen FVS holdout plots left out) and the MAGPlot open package (QC, NB, NL, NFM, YT original positions; BC fuzzed). No plot supplied under NFI request 1037, no FIA true coordinate.
+Data: US Forest Service FIA (public coordinates; frozen FVS holdout plots left out) and the MAGPlot open package (QC, NB, NL, NFM, YT original positions; BC fuzzed). No plot supplied under a data agreement, no FIA true coordinate.
 Biomass: FIA DRYBIO_AG; Canadian trees from species equations fitted to FIA DRYBIO_AG on diameter and height. Density line: 95th percentile regression on these plots, common slope, intercept by dominant genus group.
 HGI and BGI as defined on 24 Dec (joint height growth equation x shrunken site multiplier; koa C1 biomass equation).
 Tests, 5 folds of 2 degree blocks:

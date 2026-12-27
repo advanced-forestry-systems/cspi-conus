@@ -1,13 +1,13 @@
 #!/bin/bash
 #SBATCH -A PUOM0008
-#SBATCH -J h7w
+#SBATCH -J h7g
 #SBATCH -N 1 -n 24
 #SBATCH --mem=112G
 #SBATCH -t 6:00:00
 #SBATCH -o logs/%x_%j.log
 # 16 x 10 degree blocks: ISP plus flag from wall/tiles6
 module load gcc/12.3.0; module load gdal/3.7.3 geos/3.12.0 proj/9.2.1
-cd /fs/scratch/PUOM0008/crsfaaron/na_site_open30_20261225; mkdir -p pkg6
+cd /fs/scratch/PUOM0008/crsfaaron/na_site_open30_20261225; mkdir -p pkg6; rm -f pkg6/GBI_open_NA_30m_*.tif
 python3 - <<'P' > blocks6.txt
 import glob,re,collections
 d=collections.defaultdict(list)
@@ -20,12 +20,9 @@ one(){ X=$1; Y=$2; if [ $X -lt 0 ]; then n=W$((-X)); else n=E$X; fi; o=pkg6/ISP_
 export -f one; xargs -P 8 -L 1 bash -c 'one $1 $2' _ < blocks6.txt 2>&1
 python3 - <<'P' > blocksg.txt
 import glob,re,collections
-d=collections.defaultdict(list); seen=set()
-for f in sorted(glob.glob('wall/tilesF/*_GBI.tif')):
-    x,y=map(int,re.match(r'wall/tilesF/(-?\d+)_(-?\d+)_GBI\.tif',f).groups()); d[(x+180)//16*16-180,y//10*10].append(f)
-for f in sorted(glob.glob('tiles/US_*_GBI.tif')):
-    x,y=map(int,re.match(r'tiles/US_(-?\d+)_(\d+)_GBI\.tif',f).groups())
-    if y<49: d[(x+180)//16*16-180,y//10*10].append(f)
+d=collections.defaultdict(list)
+for f in sorted(glob.glob('wall/tilesG/*_GBI2.tif')):
+    x,y=map(int,re.match(r'wall/tilesG/(-?\d+)_(-?\d+)_GBI2\.tif',f).groups()); d[(x+180)//16*16-180,y//10*10].append(f)
 for (X,Y),v in sorted(d.items()):
     open(f'pkg6/g_{X}_{Y}.txt','w').write('\n'.join(v)+'\n'); print(X,Y)
 P
