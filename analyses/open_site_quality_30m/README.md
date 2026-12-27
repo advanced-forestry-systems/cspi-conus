@@ -1,6 +1,10 @@
 # Site productivity of North America at 30 m from open plot data: the ISP index, wall to wall, with height and biomass layers
 
-ISP covers all land in the lower 48 states, Alaska, Canada and Mexico, forest or not. Only permanent water and ice are blank. Land too cold for trees has values but is flagged, and they should not be used. Version 1.0.0, 26 December 2026. Provisional.
+![ISP maps](isp_maps.png)
+
+The maps are in Zenodo draft 25636210, not yet published. Plans and scripts: first build in this folder, joint index and red team in `integrated/`, wall-to-wall build and final red team in `wall_to_wall/`, step order in `RUN_ORDER.md`.
+
+ISP covers all land in the lower 48 states, Alaska, Canada and Mexico, forest or not. Only permanent water and ice are blank. Land too cold for trees has values but is flagged, and they should not be used. Version 1.0.0, 27 December 2026. Provisional.
 
 | Layer | Meaning | Unit | Coverage | Resolution |
 |---|---|---|---|---|
