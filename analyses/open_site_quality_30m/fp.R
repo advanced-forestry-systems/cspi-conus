@@ -1,0 +1,2 @@
+dyn.load("fp.so"); flat<-function(m){f<-m$forest; n<-sapply(f$split.values,length); list(names=f$independent.variable.names,off=as.integer(c(0,cumsum(n))),V=as.integer(unlist(f$split.varIDs)),L=as.integer(unlist(lapply(f$child.nodeIDs,`[[`,1))),R=as.integer(unlist(lapply(f$child.nodeIDs,`[[`,2))),S=as.double(unlist(f$split.values)))}
+fpred<-function(q,D,nt) .Call("fp",lapply(q$names,function(k) as.double(D[[k]])),q$off,q$V,q$L,q$R,q$S,as.integer(nt))

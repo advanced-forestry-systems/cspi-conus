@@ -1,0 +1,15 @@
+# Quantile regression for a species-free site index. Written 25 Dec 2026 before any result was seen (only row counts and marginal quantiles of the data had been looked at).
+Common: y = height increment (m/yr), at height lm = log(h1 + predicted increment*yrs/2), prediction from the ALLS mean model (TOPS for top trees), never from the second height. bal_d = bal/log(dbh+5), sba = sqrt(ba). No species or trait term anywhere. All shared parameters (curve, noise factor, bias table, shrinkage constant and mean) from training folds only.
+## Quantile curve
+log Q_tau(y | x) = B-spline(lm, 7 df) + bal_d + sba, by quantreg::rq on log(max(y,0.01)); quantiles pass through monotone transforms, so exp() gives the curve of y, and the floor does not matter where the curve is above 0.01. Fitted to 200,000 trees drawn from training sites with probability w = 1/trees per site.
+## Noise factor
+Height error adds spread that is relatively larger when predicted growth over the interval, q*yrs, is small. T(z), z = log(q*yrs) = tau quantile of WITHIN-site deviations (tree ratio over its site quantile, sites with 20+ trees) in 20 bins of z, interpolated, scaled to weighted mean log 0. Within-site only, so that differences in interval between regions are not taken for noise. ratio = y/(q*T).
+## Site value
+c = tau quantile (Hyndman-Fan type 8) of ratio over the site's trees: the multiplier below which a share tau of its trees fall. Minimum 5 trees. Divided by its small-sample bias at that n, found by drawing n values from pooled within-site ratios (sites with 30+ trees). Limits 0.05 to 4. Shrunk to the training mean by n/(n+k), k = tree variance over site variance from random split halves (sites with 20+ trees). Mapped by the same forest as ALLS (rfcv), weights n/(n+k).
+## Forms (6)
+ Q90 PRIMARY, all trees tau 0.90. Q75, Q50 sensitivity. QT90 top trees (100 largest per ha), curve on lm only, tau 0.90.
+ F90 ALLS site values mapped by a quantile forest at 0.90 (potential among similar environments); F50 same at 0.50.
+## Scores
+score() held-out tests, 95 percent intervals from its 2-degree block bootstrap. Pairs Q90+ALLS, Q50+ALLS and F90+ALLS. Calibration: share of held-out trees below curve, and below mapped value times curve, by country and prediction decile (sites weighted equally); for F90, F50 share of held-out site values below. Repeatability: US, first two periods sharing no visit, 5+ trees in each, unshrunk, ALLS on the same plots. Independence of n: Spearman with n next to that of ALLS, and a subsampling test (sites with 40+ trees, value from 8 trees minus value from all). Noise test: add error of sd 0.5 m to each height and see how far site values move.
+## Decision rule
+A form replaces ALLS if (a) US survivor growth error vsALLS has lower limit <= 0 with species unknown and known, (b) all-tree height growth error, species unknown, US, vsALLS has upper limit < 0, (c) no other US height cell and no Canada height cell has its whole interval above 0. A pass by a form other than Q90 is a lead, not a finding, as six are tried.

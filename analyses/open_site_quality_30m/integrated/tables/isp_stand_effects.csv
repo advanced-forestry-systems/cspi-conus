@@ -1,0 +1,6 @@
+grp,rate_ratio
+natural 15+,1
+natural <15,1.0381146366714
+planted 15-39,1.45771024778464
+planted <15,1.28900507578989
+planted 40+,1.17010427644763

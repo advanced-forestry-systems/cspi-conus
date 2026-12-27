@@ -1,0 +1,2 @@
+# M_best_F2N.rds: F2 site values per fold on the current yield_pairs.rds, shared parameters from M_F2N.rds (estimated without the fold)
+FN<-"F2N"; NOFIT<-TRUE; source("sf/ra_age/ffit.R"); source("sf/ra_age/extra.R"); M<-readRDS(paste0(O,"M_F2N.rds")); B<-lapply(M,function(m) sx(m$x,D,vf(m$V,D))[r>0,.(sid=id,val=X,r)]); saveRDS(B,paste0(O,"M_best_F2N.rds")); print(sapply(B,nrow)); print(cor(B[[1]]$val,M[[1]]$val$X[match(B[[1]]$sid,M[[1]]$val$id)],use="c"))

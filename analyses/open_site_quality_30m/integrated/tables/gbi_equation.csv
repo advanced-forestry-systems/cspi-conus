@@ -1,0 +1,6 @@
+par,value,note
+a0,5.92283171219383,"log asymptote, 10 Mg/ha; not identified, do not read as maximum biomass"
+k0,-6.50516667228133,log rate
+p0,0.0568022781447019,log shape
+b1,0.503972677600071,exponent of relative density
+tau,0.578885740187081,SD of site values

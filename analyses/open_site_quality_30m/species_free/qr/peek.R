@@ -1,0 +1,2 @@
+source("hx.R"); str(PP,max.level=2,vec.len=3,give.attr=FALSE); a<-PP$al
+print(a[,.(trees=.N,sites=uniqueN(sid),my=mean(y),neg=mean(y<=0.01),y50=median(y),y90=quantile(y,.9),yrs=mean(yrs)),by=.(cn)]); print(a[,quantile(yrs,c(0,.05,.25,.5,.75,.95,1))]); print(quantile(a$y,c(0,.01,.05,.5,.95,.99,1))); print(a[,.N,by=.(sid)][,quantile(N,c(0,.05,.1,.25,.5,.75,.9,1))]); print(PP$tp[,.N,by=sid][,quantile(N,c(0,.05,.1,.25,.5,.75,.9,1))]); print(PP$vv); print(PP$S[,.N,by=.(cn,fold)][order(cn,fold)])

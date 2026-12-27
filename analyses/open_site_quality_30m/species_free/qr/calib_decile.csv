@@ -1,0 +1,278 @@
+cn,dec,form,by,share
+CA,6,Q90,curve prediction,0.987656271149575
+CA,1,Q90,curve prediction,0.896744735186099
+CA,2,Q90,curve prediction,0.94495027048543
+CA,3,Q90,curve prediction,0.968404707680354
+CA,9,Q90,curve prediction,0.991903117898713
+CA,4,Q90,curve prediction,0.97707607182179
+CA,8,Q90,curve prediction,0.990695998650349
+CA,5,Q90,curve prediction,0.981623955331023
+CA,7,Q90,curve prediction,0.989214936770882
+CA,10,Q90,curve prediction,0.991985348199473
+US,1,Q90,curve prediction,0.882714311116374
+US,3,Q90,curve prediction,0.893154961428148
+US,10,Q90,curve prediction,0.879849687690979
+US,8,Q90,curve prediction,0.8799494815256
+US,9,Q90,curve prediction,0.871675321263118
+US,2,Q90,curve prediction,0.889971608550814
+US,7,Q90,curve prediction,0.888925537455203
+US,6,Q90,curve prediction,0.887835252314778
+US,5,Q90,curve prediction,0.895323969892029
+US,4,Q90,curve prediction,0.887732836198054
+CA,7,Q90,mapped prediction,0.859921339154448
+CA,4,Q90,mapped prediction,0.907291809888467
+CA,6,Q90,mapped prediction,0.863286074583082
+CA,3,Q90,mapped prediction,0.918060049647838
+CA,2,Q90,mapped prediction,0.913116611630612
+CA,8,Q90,mapped prediction,0.851502209279716
+CA,5,Q90,mapped prediction,0.900917718521215
+CA,1,Q90,mapped prediction,0.899358776992601
+CA,9,Q90,mapped prediction,0.870988460263387
+US,2,Q90,mapped prediction,0.901223597826776
+US,4,Q90,mapped prediction,0.881902828098524
+US,8,Q90,mapped prediction,0.868270205406167
+US,7,Q90,mapped prediction,0.877171910966732
+US,3,Q90,mapped prediction,0.888536072802055
+US,6,Q90,mapped prediction,0.88338664982262
+US,5,Q90,mapped prediction,0.884037356596076
+US,9,Q90,mapped prediction,0.862749252536402
+US,1,Q90,mapped prediction,0.929411309719401
+US,10,Q90,mapped prediction,0.837287450600255
+CA,10,Q90,mapped prediction,0.926983602436824
+CA,8,Q90,mapped site value,0.890664411543254
+CA,7,Q90,mapped site value,0.84342390981009
+CA,6,Q90,mapped site value,0.844856330471577
+CA,3,Q90,mapped site value,0.906791839606779
+CA,2,Q90,mapped site value,0.934649641181976
+CA,4,Q90,mapped site value,0.903343568228485
+CA,5,Q90,mapped site value,0.911636150734032
+CA,1,Q90,mapped site value,0.974255973335227
+US,6,Q90,mapped site value,0.886824048049285
+US,8,Q90,mapped site value,0.863977677366103
+US,7,Q90,mapped site value,0.886660509401134
+US,2,Q90,mapped site value,0.926791153438188
+US,1,Q90,mapped site value,0.963030952750016
+US,3,Q90,mapped site value,0.885873727644053
+US,9,Q90,mapped site value,0.843031219048978
+US,10,Q90,mapped site value,0.857765600563224
+US,5,Q90,mapped site value,0.88667877220915
+US,4,Q90,mapped site value,0.874628458980373
+CA,9,Q90,mapped site value,0.919378411963023
+CA,4,Q75,curve prediction,0.864610551850172
+CA,2,Q75,curve prediction,0.718479548699414
+CA,3,Q75,curve prediction,0.821516026491972
+CA,7,Q75,curve prediction,0.913988350138904
+CA,1,Q75,curve prediction,0.633452368275274
+CA,5,Q75,curve prediction,0.886912693509866
+CA,6,Q75,curve prediction,0.903740891140702
+CA,8,Q75,curve prediction,0.919844817041129
+CA,9,Q75,curve prediction,0.929691775458392
+CA,10,Q75,curve prediction,0.94255045438812
+US,1,Q75,curve prediction,0.750756892199061
+US,2,Q75,curve prediction,0.762379715179334
+US,10,Q75,curve prediction,0.73311480275837
+US,4,Q75,curve prediction,0.73234490908676
+US,7,Q75,curve prediction,0.7146411751494
+US,8,Q75,curve prediction,0.700764532331965
+US,9,Q75,curve prediction,0.693182653229103
+US,6,Q75,curve prediction,0.722480578333789
+US,3,Q75,curve prediction,0.743146999796859
+US,5,Q75,curve prediction,0.734970273190471
+CA,7,Q75,mapped prediction,0.680024875090438
+CA,6,Q75,mapped prediction,0.728234397324078
+CA,4,Q75,mapped prediction,0.784901248968736
+CA,5,Q75,mapped prediction,0.772408024129677
+CA,8,Q75,mapped prediction,0.620233661587256
+CA,3,Q75,mapped prediction,0.802575270102684
+CA,2,Q75,mapped prediction,0.789245025633486
+CA,1,Q75,mapped prediction,0.772364563166266
+CA,9,Q75,mapped prediction,0.592104020260027
+US,2,Q75,mapped prediction,0.779657850478207
+US,3,Q75,mapped prediction,0.766210843641828
+US,1,Q75,mapped prediction,0.812005912564078
+US,8,Q75,mapped prediction,0.731601935109656
+US,7,Q75,mapped prediction,0.743252302546727
+US,9,Q75,mapped prediction,0.73258562035113
+US,4,Q75,mapped prediction,0.752076984885495
+US,5,Q75,mapped prediction,0.758586507377829
+US,6,Q75,mapped prediction,0.752792491023758
+US,10,Q75,mapped prediction,0.70367068641746
+CA,10,Q75,mapped prediction,0.619688612319596
+CA,9,Q75,mapped site value,0.824285872665298
+CA,8,Q75,mapped site value,0.72793697197033
+CA,7,Q75,mapped site value,0.616798804430814
+CA,3,Q75,mapped site value,0.781343747396813
+CA,2,Q75,mapped site value,0.83191583899409
+CA,4,Q75,mapped site value,0.770053012648314
+CA,5,Q75,mapped site value,0.760386170262701
+CA,6,Q75,mapped site value,0.771897957014422
+CA,1,Q75,mapped site value,0.89631838693575
+US,7,Q75,mapped site value,0.756461393238596
+US,8,Q75,mapped site value,0.734240081429372
+US,2,Q75,mapped site value,0.816827428117332
+US,6,Q75,mapped site value,0.752737951271808
+US,1,Q75,mapped site value,0.867617518002368
+US,3,Q75,mapped site value,0.760842800704506
+US,9,Q75,mapped site value,0.703356584700688
+US,10,Q75,mapped site value,0.724146557603489
+US,4,Q75,mapped site value,0.744117170119651
+US,5,Q75,mapped site value,0.751559998236159
+CA,3,Q50,curve prediction,0.470288275016765
+CA,2,Q50,curve prediction,0.376982671690003
+CA,5,Q50,curve prediction,0.611209968826593
+CA,1,Q50,curve prediction,0.222745455461626
+CA,4,Q50,curve prediction,0.568635780953155
+CA,6,Q50,curve prediction,0.626457361628817
+CA,9,Q50,curve prediction,0.637646218581758
+CA,7,Q50,curve prediction,0.641589095670546
+CA,8,Q50,curve prediction,0.633089986540747
+CA,10,Q50,curve prediction,0.691379943279758
+US,1,Q50,curve prediction,0.522746536023734
+US,9,Q50,curve prediction,0.456000942771561
+US,2,Q50,curve prediction,0.527508161825146
+US,3,Q50,curve prediction,0.503965679523445
+US,4,Q50,curve prediction,0.491432969611249
+US,7,Q50,curve prediction,0.484637563658943
+US,10,Q50,curve prediction,0.490891334458653
+US,8,Q50,curve prediction,0.465027293939081
+US,5,Q50,curve prediction,0.484922282151726
+US,6,Q50,curve prediction,0.481137828415002
+CA,8,Q50,mapped prediction,0.540464497890683
+CA,7,Q50,mapped prediction,0.58734854782887
+CA,6,Q50,mapped prediction,0.62137331447425
+CA,2,Q50,mapped prediction,0.610795013320834
+CA,1,Q50,mapped prediction,0.440026341446719
+CA,9,Q50,mapped prediction,0.357186954156099
+CA,4,Q50,mapped prediction,0.609872880330857
+CA,5,Q50,mapped prediction,0.617987622875994
+CA,3,Q50,mapped prediction,0.599546639405817
+CA,10,Q50,mapped prediction,0.318814398707041
+US,1,Q50,mapped prediction,0.577316997898509
+US,2,Q50,mapped prediction,0.575032480721046
+US,8,Q50,mapped prediction,0.525101039814544
+US,4,Q50,mapped prediction,0.558656859854475
+US,6,Q50,mapped prediction,0.55147073338681
+US,7,Q50,mapped prediction,0.544929185368557
+US,5,Q50,mapped prediction,0.554801961240852
+US,3,Q50,mapped prediction,0.565412003033345
+US,10,Q50,mapped prediction,0.461677772974876
+US,9,Q50,mapped prediction,0.523188151908761
+CA,9,Q50,mapped site value,0.542486513483062
+CA,8,Q50,mapped site value,0.556978199120644
+CA,3,Q50,mapped site value,0.578748255281458
+CA,4,Q50,mapped site value,0.559304954940646
+CA,5,Q50,mapped site value,0.573518463507176
+CA,6,Q50,mapped site value,0.583353530349391
+CA,7,Q50,mapped site value,0.563938357832438
+CA,2,Q50,mapped site value,0.659590622111034
+CA,1,Q50,mapped site value,0.723443063638737
+US,8,Q50,mapped site value,0.523776504336173
+US,7,Q50,mapped site value,0.546369055645237
+US,6,Q50,mapped site value,0.543088873318443
+US,3,Q50,mapped site value,0.559794606554654
+US,5,Q50,mapped site value,0.54216766715603
+US,2,Q50,mapped site value,0.63528343219929
+US,4,Q50,mapped site value,0.547716927640145
+US,9,Q50,mapped site value,0.49007302803153
+US,10,Q50,mapped site value,0.48179330512452
+US,1,Q50,mapped site value,0.645596680504829
+CA,10,Q50,mapped site value,0.605938651740693
+CA,2,QT90,curve prediction,0.950274462648304
+CA,4,QT90,curve prediction,0.975781777153228
+CA,3,QT90,curve prediction,0.968754072877735
+CA,7,QT90,curve prediction,0.985888246183958
+CA,6,QT90,curve prediction,0.986458518717461
+CA,5,QT90,curve prediction,0.982647782097267
+CA,9,QT90,curve prediction,0.991772879117568
+CA,8,QT90,curve prediction,0.989879530206499
+CA,1,QT90,curve prediction,0.817537750131042
+CA,10,QT90,curve prediction,0.993787143925392
+US,10,QT90,curve prediction,0.890251199601523
+US,8,QT90,curve prediction,0.886417363393563
+US,9,QT90,curve prediction,0.88481770547594
+US,6,QT90,curve prediction,0.892434348748432
+US,7,QT90,curve prediction,0.888302266930824
+US,5,QT90,curve prediction,0.898662430586933
+US,1,QT90,curve prediction,0.890571911905756
+US,2,QT90,curve prediction,0.885773589367968
+US,4,QT90,curve prediction,0.891126794080386
+US,3,QT90,curve prediction,0.888126451365024
+CA,3,QT90,mapped prediction,0.963920824741737
+CA,5,QT90,mapped prediction,0.954371673590754
+CA,4,QT90,mapped prediction,0.959502848733093
+CA,7,QT90,mapped prediction,0.945647865914523
+CA,6,QT90,mapped prediction,0.951920332241713
+CA,8,QT90,mapped prediction,0.954465503676864
+CA,9,QT90,mapped prediction,0.851307681617382
+CA,2,QT90,mapped prediction,0.968358276304805
+CA,1,QT90,mapped prediction,0.817945374848616
+CA,10,QT90,mapped prediction,0.940939241124848
+US,10,QT90,mapped prediction,0.789152705118575
+US,6,QT90,mapped prediction,0.89036253549655
+US,9,QT90,mapped prediction,0.851753125851288
+US,2,QT90,mapped prediction,0.943580447946773
+US,1,QT90,mapped prediction,0.909245520434114
+US,7,QT90,mapped prediction,0.888234879674447
+US,8,QT90,mapped prediction,0.874318550732702
+US,4,QT90,mapped prediction,0.90794499845345
+US,3,QT90,mapped prediction,0.925754928727888
+US,5,QT90,mapped prediction,0.89877306563122
+CA,7,QT90,mapped site value,0.844108201946284
+CA,6,QT90,mapped site value,0.858279574437696
+CA,8,QT90,mapped site value,0.910508244539671
+CA,3,QT90,mapped site value,0.961762121552595
+CA,4,QT90,mapped site value,0.962841743936852
+CA,2,QT90,mapped site value,0.96418223317191
+CA,1,QT90,mapped site value,0.986059245183236
+CA,5,QT90,mapped site value,0.94900181357821
+US,10,QT90,mapped site value,0.822282413670784
+US,4,QT90,mapped site value,0.921460753339637
+US,2,QT90,mapped site value,0.966407583052516
+US,9,QT90,mapped site value,0.816179722394554
+US,3,QT90,mapped site value,0.946643804419571
+US,5,QT90,mapped site value,0.912047708188387
+US,8,QT90,mapped site value,0.84287408799041
+US,7,QT90,mapped site value,0.876256861424064
+US,6,QT90,mapped site value,0.894869975265401
+US,1,QT90,mapped site value,0.986940908882646
+CA,9,QT90,mapped site value,0.922314458301152
+CA,5,F90,mapped site value,0.91099622122424
+CA,4,F90,mapped site value,0.920729268044586
+CA,6,F90,mapped site value,0.899866218927731
+CA,3,F90,mapped site value,0.916016447047642
+CA,2,F90,mapped site value,0.913940534659868
+CA,8,F90,mapped site value,0.878945974897259
+CA,9,F90,mapped site value,0.975121606389435
+CA,7,F90,mapped site value,0.905665827027806
+CA,1,F90,mapped site value,0.932357993171824
+US,6,F90,mapped site value,0.908677222730556
+US,7,F90,mapped site value,0.915837054255281
+US,2,F90,mapped site value,0.930251043568052
+US,1,F90,mapped site value,0.93335629602612
+US,3,F90,mapped site value,0.901934504201797
+US,4,F90,mapped site value,0.906472098912094
+US,9,F90,mapped site value,0.894874391337812
+US,8,F90,mapped site value,0.897555010749029
+US,10,F90,mapped site value,0.915999745356073
+US,5,F90,mapped site value,0.906041255246242
+CA,10,F90,mapped site value,0.670709480471084
+CA,6,F50,mapped site value,0.517493494102956
+CA,5,F50,mapped site value,0.525212088766023
+CA,3,F50,mapped site value,0.501678267933485
+CA,4,F50,mapped site value,0.474860423449688
+CA,2,F50,mapped site value,0.537228571739694
+CA,9,F50,mapped site value,0.52909139722509
+CA,8,F50,mapped site value,0.400682456539716
+CA,7,F50,mapped site value,0.478247694915016
+CA,1,F50,mapped site value,0.519310597418536
+US,4,F50,mapped site value,0.48349570258257
+US,6,F50,mapped site value,0.506230578518028
+US,5,F50,mapped site value,0.518497236004965
+US,2,F50,mapped site value,0.561006191262625
+US,1,F50,mapped site value,0.560786923857349
+US,9,F50,mapped site value,0.483643972248876
+US,8,F50,mapped site value,0.495033416073794
+US,7,F50,mapped site value,0.505594963230539
+US,10,F50,mapped site value,0.513609126378678
+US,3,F50,mapped site value,0.508558677268196
+CA,10,F50,mapped site value,0.801911510693774

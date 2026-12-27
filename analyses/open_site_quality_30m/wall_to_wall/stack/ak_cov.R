@@ -1,0 +1,13 @@
+# covariates for the lead: arg AK or CA. Values only, no coordinates.
+suppressMessages(library(data.table)); a<-commandArgs(TRUE)[1]; source("extract_sites.R"); PV<-readRDS("../sf/prep.rds")$vv; sv<-c("sand_0_5","soc_0_5","bdod_0_5","cec_0_5","nitrogen_0_5","phh2o_0_5"); need<-unique(c(PV,"elev_30","slope_30","tpc",paste0(sv,"_30"),"elev_10","elev_90","aspect"))
+if(a=="AK"){ s<-as.data.table(readRDS("../sf/ext_pairs.rds")$si); s<-s[startsWith(as.character(site),"US 2 ")]; d<-s[,.(lon,lat,region="AK")] } else { h<-readRDS("../h2.rds"); s<-h[cn=="CA"]; d<-s[,.(lon,lat,region="CA")] }
+e<-ex_sites(d); xy<-cbind(ifelse(d$lon>170,d$lon-360,d$lon),d$lat); for(v in sv){ z<-extract(rast(paste0("soil/na_",v,"_30.tif")),xy)[,1]; i<-which(is.na(z)); if(length(i)) z[i]<-extract(rast(paste0("soil/na_",v,"_fill.tif")),xy[i,,drop=FALSE])[,1]; e[,(paste0(v,"_30")):=z] }
+o<-cbind(site=s$site,e[,..need],clim_filled=e$clim_filled)
+if(a=="CA"){ b<-which(s$prov=="BC"); g<-as.matrix(expand.grid(seq(-.09,.09,.03),seq(-.09,.09,.03))) # BC positions are fuzzed: coarse predictors and climate as in h2.R and h2b.R
+ for(v in c("elev_30",paste0(c("slope",sv),"_30"))){ r<-rast(if(v=="elev_30")"stk/elev30.tif" else if(v=="slope_30")"stk/slope30.tif" else paste0("soil/na_",v,".tif")); z<-rowMeans(sapply(1:49,function(i) extract(r,cbind(s$lon[b]+g[i,1],s$lat[b]+g[i,2]))[,1]),na.rm=TRUE); z[!is.finite(z)]<-o[[v]][b][!is.finite(z)]; set(o,b,v,z) }
+ cl<-names(h)[30:61]; for(v in cl) set(o,b,v,s[[v]][b]); o[b,`:=`(tpi1k=elev-elev_30,tpc=elev_30-elev_90)] }
+if(a=="CA") o[,sid:=s$sid]; stopifnot(all(need%in%names(o)),nrow(o)==nrow(s)); cat(a,"sites",nrow(o),"complete",sum(complete.cases(o)),"climate filled",sum(o$clim_filled),"\n"); print(o[,lapply(.SD,function(x) sum(!is.finite(x))),.SDcols=need][,Filter(function(z) z>0,.SD)]); f<-paste0(tolower(a),"_cov.rds"); saveRDS(o,f)
+print(t(o[,sapply(.SD,quantile,c(0,.5,1),na.rm=TRUE),.SDcols=c("elev","slope","elev_30","tpi300","tpi1k","tpi3k","tpc","sand_0_5","soc_0_5","phh2o_0_5","MAT","MAP")]))
+if(a=="CA"){ tol<-c(elev=1,slope=.5,elev_10=1,elev_30=1,elev_90=1,slope_30=.25,tpi300=1,tpi1k=1,tpi3k=1,tpc=1,sand_0_5=2,soc_0_5=5,phh2o_0_5=1,sand_0_5_30=3,soc_0_5_30=10,MAT=.01,MAP=1)
+ R<-rbindlist(lapply(names(tol),function(v){ z<-abs(o[[v]]-s[[v]]); data.table(var=v,tol=tol[[v]],n=sum(is.finite(z)),beyond=sum(z>tol[[v]],na.rm=TRUE),beyond5x=sum(z>5*tol[[v]],na.rm=TRUE),beyond_notBC=sum(z>tol[[v]]&s$prov!="BC",na.rm=TRUE),beyond50=sum(z>50,na.rm=TRUE),med=round(median(z,na.rm=TRUE),4),p99=round(quantile(z,.99,na.rm=TRUE),3),max=round(max(z,na.rm=TRUE),2),r=round(cor(o[[v]],s[[v]],use="complete.obs"),5)) })); print(R); fwrite(R,"ca_cov_check.csv") }
+cat("COV_DONE",a,"\n")
