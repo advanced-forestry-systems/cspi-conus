@@ -1,0 +1,11 @@
+response,base,n,change,lo,hi
+biomass,as published,68689,-12.577,-16.505,-9.120
+biomass,state effects,68689,-9.267,-12.324,-6.416
+biomass,ecoregion effects,68689,-6.535,-9.144,-4.268
+biomass,climate,68689,-6.302,-7.910,-4.868
+biomass,climate and ecoregion,68689,-2.267,-3.127,-1.446
+height,as published,87684,-8.960,-12.335,-6.023
+height,state effects,87684,-5.669,-9.108,-2.916
+height,ecoregion effects,87684,-2.986,-4.673,-1.372
+height,climate,87684,-8.131,-10.734,-5.803
+height,climate and ecoregion,87684,-2.323,-3.542,-1.106
