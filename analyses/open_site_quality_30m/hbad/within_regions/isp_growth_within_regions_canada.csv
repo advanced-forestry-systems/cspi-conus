@@ -1,0 +1,9 @@
+response,base,n,change,lo,hi
+biomass,none,44030,-12.861,-19.818,-7.204
+biomass,province effects,44030,-11.711,-18.826,-5.972
+biomass,climate,44030,-2.141,-5.107,0.128
+biomass,climate and province,44030,-0.292,-2.829,1.973
+height,none,17799,-13.186,-18.486,-8.003
+height,province effects,17799,-9.915,-14.564,-5.222
+height,climate,17799,-5.343,-8.413,-2.468
+height,climate and province,17799,-2.058,-3.904,0.051
