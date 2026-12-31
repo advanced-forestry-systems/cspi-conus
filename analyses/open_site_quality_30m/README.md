@@ -4,7 +4,7 @@
 
 The maps are in Zenodo draft 25636210, not yet published. Plans and scripts: first build in this folder, joint index and red team in `integrated/`, wall-to-wall build and final red team in `wall_to_wall/`, step order in `RUN_ORDER.md`.
 
-ISP covers all land in the lower 48 states, Alaska, Canada and Mexico, forest or not. Only permanent water and ice are blank. Land too cold for trees has values but is flagged, and they should not be used. Version 1.0.0, 27 December 2026. Provisional.
+ISP covers all land in the lower 48 states, Alaska, Canada and Mexico, forest or not. Only permanent water and ice are blank. Land too cold for trees has values but is flagged, and they should not be used. Version 1.0.0, 31 December 2026. Provisional.
 
 | Layer | Meaning | Unit | Coverage | Resolution |
 |---|---|---|---|---|
@@ -78,6 +78,8 @@ Reduction in squared error of growth on fresh held-out areas, dominant species a
 | Height | Canada | 14.7% (10.5 to 18.7) | 7.2% (1.8 to 14.3) | 0.8% (−0.3 to 1.9) | 0.1% (−4.3 to 3.3) |
 
 The single layer is GBI for biomass and GHI for height; negative favors ISP. When species is not known, ISP gives higher error than the single layers in most tests, by up to 4.5%, because GHI and GBI still carry species. Use GHI or GBI for that purpose. The rule written beforehand asked for no loss with species known or unknown, so ISP met it only for species known. These height tests use all trees. For the 100 largest trees in Canada ISP was worse than GHI by 0.9% (0.1 to 1.7) on 2° cells and 1.1% (0.1 to 2.0) on 5° blocks, species known.
+
+**How much of this is between regions.** With level III ecoregion also in the growth model, ISP cut US squared error by 6.5% for biomass (4.3 to 9.1) and 3.0% for height (1.4 to 4.7), against 12.6% and 9.0% without it (a rerun on 2° cells, all trees). With climate in the model as well, both are 2.3%. ISP does not predict tree mortality within ecoregions.
 
 Against other measures at the same US plots, species known, ISP cut squared error of later biomass growth by 13% at plots and 50% for 2° cells. CSPI v3 cut 5% and 7%, ESI v7 9% and 21%, and FIA site index with its base age, measured on the plot, 15% and 47%. Across the 48 states the rank correlation with observed growth was 0.83 (0.68 to 0.92).
 

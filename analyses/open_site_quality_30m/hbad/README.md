@@ -1,14 +1,14 @@
 # HBAD idea for site productivity: joint GADA test, red team and projection model
 
-28 December 2026, afternoon. Replaces the morning version (kept as PREV). Open data, public coordinates, Cardinal, 192 core-hours ($2.69) in all. Rules and dated amendments: PLAN_HBAD.md, PLAN_HBAD_RED.md. ISP, its maps and the Zenodo draft were not changed.
+28 December 2026, corrected 31 December (see the last section). Open data, public coordinates, Cardinal, 192 core-hours ($2.69) in all. Rules and dated amendments: PLAN_HBAD.md, PLAN_HBAD_RED.md. ISP, its maps and the Zenodo draft were not changed.
 
 The idea of tracking height, basal area and density together came from Bahaaeddin Alaila (University of Georgia). His model was not available for this test, so nothing here evaluates it.
 
 ## Answer
 
 1. **Keep biomass in ISP.** With a corrected equation, basal area comes close but does not pass the rule. The remaining loss is mostly in predicting height.
-2. **Site belongs in the mortality equation.** This result is stronger than reported in the morning.
-3. **The projection model (HBAD-ISP) holds up over 10 to 30 years.** It misses the long-run rules narrowly, so it should not be used for 100-year or 200-year predictions.
+2. **The site effect on mortality is a difference between regions (corrected 31 December).** It falls to 0.1% (−0.1 to 0.4) once level III ecoregion is in the model, and climate predicts mortality better than site.
+3. **The projection model (HBAD-ISP) holds up over 10 to 30 years for the country as a whole, but not in every region (corrected 31 December).** It fails for height or basal area in 3 of 11 level II ecoregions. It misses the long-run rules narrowly, so it should not be used for 100-year or 200-year predictions.
 
 ## Corrections to the morning version
 
@@ -100,5 +100,35 @@ Undisturbed plots and the 15,512 plots with 20 years or more also pass in all fo
 ## Use
 
 - ISP stays on height and biomass.
-- HBAD-ISP can be used for US stands over 10 to 30 years. Stem counts run about 12% low.
+- HBAD-ISP can be used for US stands over 10 to 30 years outside the Southeast and the Pacific coast. Stem counts run about 12% low.
 - Not for predictions past 30 years. The likely fix is the young-stand build-up of basal area, using plots with known age.
+
+## Correction of 31 December: tests within regions
+
+Rules were written before the runs (`PLAN_MORT.md`, `PLAN_AMEND.md`). Change in held-out squared error, 95% interval; negative means site helps.
+
+**Table 5.** Site value and stem mortality, undisturbed US plots.
+
+| Also in the model | Change (%) |
+|:---:|:---:|
+| Nothing | −5.9 (−7.6, −4.4) |
+| Top height | −3.2 (−4.4, −2.1) |
+| Stand age | −3.7 (−4.8, −2.7) |
+| State | −0.5 (−0.9, −0.2) |
+| Climate (three variables) | −0.3 (−0.66, −0.03) |
+| Level III ecoregion | −0.1 (−0.4, 0.1) |
+| Ecoregion, climate, genus, height | 0.0 (−0.0, 0.0) |
+
+Climate in place of site lowers error by 8.8% (7.3 to 10.4). Without a model, yearly stem loss rises by 1.4 to 2.3 percentage points from the lowest to the highest third of site across the country, and by 0.2 to 0.3 within ecoregions.
+
+**Table 6.** ISP and later growth, dominant species known.
+
+| Also in the model | Biomass (%) | Height (%) |
+|:---:|:---:|:---:|
+| Nothing | −12.6 (−16.5, −9.1) | −9.0 (−12.3, −6.0) |
+| State | −9.3 (−12.3, −6.4) | −5.7 (−9.1, −2.9) |
+| Climate | −6.3 (−7.9, −4.9) | −8.1 (−10.7, −5.8) |
+| Level III ecoregion | −6.5 (−9.1, −4.3) | −3.0 (−4.7, −1.4) |
+| Climate and ecoregion | −2.3 (−3.1, −1.4) | −2.3 (−3.5, −1.1) |
+
+**Projection by region.** Slopes of observed on predicted are 0.75 and 0.72 for height and basal area in the Southeastern Plains and 0.71 for height on the southeastern coastal plains. Both states fail on the Pacific coast, where stems are also 38% too high. Stems run 25 to 27% low in the northern hardwood regions. After ecoregion means are removed, site still lowers error of height by 13.5%, stems by 4.2% and basal area by 2.0%.

@@ -1,0 +1,10 @@
+source("hx.R"); O1<-"/fs/scratch/PUOM0008/crsfaaron/rt_mort_20261231/"; a<-list.files("sf",pattern="rds$",recursive=TRUE); cat(a,"\n"); P<-readRDS("sf/P_J.rds")$J1; ec<-readRDS("rt3/stress/eco.rds"); S<-as.data.table(readRDS("isp_sites6b.rds"))[,.(sid,MAT,MAP,CMD)]
+K<-PP$S[,.(sid,site)]; K[P,on="sid",X:=i.p]; K[ec,on="sid",eco:=i.eco]; K[S,on="sid",`:=`(MAT=i.MAT,lM=log(i.MAP),CMD=i.CMD)]; K<-K[!duplicated(site)]
+C<-as.data.table(readRDS("sf/growth.rds")); C[K,on="site",`:=`(X=i.X,eco=i.eco,MAT=i.MAT,lM=i.lM,CMD=i.CMD)]; Q<-copy(PP$O)[cn=="US"]; Q[K,on="site",`:=`(X=i.X,eco=i.eco,MAT=i.MAT,lM=i.lM,CMD=i.CMD)]
+f1<-function(D){ D<-D[is.finite(X)&!is.na(eco)&is.finite(MAT)&is.finite(lM)&is.finite(CMD)]; D[,eco:=factor(eco)]; D[,st:=factor(sub("^US ([0-9]+) .*","\\1",site))]; D[,xe:=X-mean(X),by=eco]; D }
+C<-f1(C); C[,`:=`(Y=P2,W=w)]; Q<-f1(Q); Q[,`:=`(Y=yo,W=nn/(nn+3),lp=log(po))]
+R<-list(); go<-function(resp,D,base,nm,extra){ e<-function(f,fm){ v<-rep(NA_real_,nrow(D)); for(k in 1:5){ tr<-D[fold!=k]; te<-which(D$fold==k); q<-D[te]; if("ftg"%in%names(D)){lv<-unique(tr$ftg); q[!ftg%in%lv,ftg:=lv[1]]}; m<-bam(as.formula(f),family=fm,data=tr,weights=W,discrete=TRUE,nthreads=NT,drop.unused.levels=FALSE); v[te]<-q$W*(q$Y-as.numeric(predict(m,as.data.frame(q),discrete=FALSE)))^2 }; v }
+ b<-paste(base,extra); x0<-e(b,gaussian()); x1<-e(paste(b,"+s(X,k=6)"),gaussian()); i<-is.finite(x0)&is.finite(x1); z<-100*bb(x1[i],x0[i],D$blk[i]); r<-data.table(response=resp,base=nm,n=sum(i),change=z[1],lo=z[2],hi=z[3]); print(r); R[[length(R)+1]]<<-r }
+Bg<-"Y~reg*(lA+lH+lS+it)+ftg+s(dsp,bs='re')"; Bh<-"Y~s(mh,k=8)+s(mb,k=6)+s(bl,k=6)+s(lp,k=10)"; cl<-"+s(MAT,k=6)+s(lM,k=6)+s(CMD,k=6)"
+for(z in list(list("biomass",C,Bg),list("height",Q,Bh))) for(j in list(c("as published",""),c("state effects","+s(st,bs='re')"),c("ecoregion effects","+s(eco,bs='re')"),c("climate",cl),c("climate and ecoregion",paste0(cl,"+s(eco,bs='re')")))) go(z[[1]],z[[2]],z[[3]],j[1],j[2])
+R<-rbindlist(R); fwrite(R,paste0(O1,"isp_growth_within_regions.csv")); print(R,digits=3); cat("M4_DONE\n")
