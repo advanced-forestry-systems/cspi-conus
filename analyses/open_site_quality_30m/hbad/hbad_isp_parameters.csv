@@ -1,0 +1,24 @@
+par,meaning,estimate,fold_min,fold_max
+ah,ln height asymptote (m above 1.3),3.6335,3.605,3.7509
+ph,ln height shape,-0.6015,-0.6277,-0.5383
+kh,ln height rate,-5.7488,-5.9816,-5.6613
+lh,"site effect, height rate",3.1904,2.9736,3.1749
+kb,ln basal area growth,-0.1472,-0.1355,0.0116
+lb,"site effect, basal area growth",1.1329,1.0746,1.1392
+b1,"ln RD, basal area growth",0.1283,0.1743,0.247
+b2,"ln(1-RD/1.5), basal area growth",1.0463,0.8788,1.1704
+b3,"ln(Dq/16.4), basal area growth",-1.434,-1.4101,-1.2355
+b4,"ln(G/22), basal area growth",0.8669,0.7568,0.8211
+c0,ln mortality hazard,-3.3245,-3.5796,-3.3361
+c1,"ln RD, mortality",0.6532,0.4567,0.6067
+c2,"site effect, mortality",0.6589,0.5656,0.7131
+c3,"ln(Dq/25.4), mortality",-0.3204,-0.296,-0.23
+kl,basal area loss exponent,0.5902,0.5741,0.6298
+k2,"ln(Dq/16.4), loss exponent",-0.0805,-0.1719,-0.1002
+i0,ln ingrowth,4.2738,4.1281,4.5088
+i1,"RD, ingrowth",-2.3563,-2.5778,-1.796
+i2,"site effect, ingrowth",2.6398,2.2713,2.5609
+i3,"ln(H/15), ingrowth",-0.698,-0.6999,-0.4678
+di,ln ingrowth diameter (cm),1.9196,1.8751,1.9544
+c4,"ln(1-RD/1.5), mortality",0.3674,0.1058,0.3109
+X0,median J1 site value subtracted from X,0.1287,,
