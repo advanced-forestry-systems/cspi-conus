@@ -131,4 +131,6 @@ Climate in place of site lowers error by 8.8% (7.3 to 10.4). Without a model, ye
 | Level III ecoregion | −6.5 (−9.1, −4.3) | −3.0 (−4.7, −1.4) |
 | Climate and ecoregion | −2.3 (−3.1, −1.4) | −2.3 (−3.5, −1.1) |
 
+In Canada (province in place of ecoregion, simpler biomass model) the biomass gain is 12.9% with nothing else, 11.7% with province, 2.1% with climate (−0.1 to 5.1) and 0.3% with both (−2.0 to 2.8). For height the figures are 13.2, 9.9, 5.3 (2.5 to 8.4) and 2.1% (−0.1 to 3.9).
+
 **Projection by region.** Slopes of observed on predicted are 0.75 and 0.72 for height and basal area in the Southeastern Plains and 0.71 for height on the southeastern coastal plains. Both states fail on the Pacific coast, where stems are also 38% too high. Stems run 25 to 27% low in the northern hardwood regions. After ecoregion means are removed, site still lowers error of height by 13.5%, stems by 4.2% and basal area by 2.0%.
