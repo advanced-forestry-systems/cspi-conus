@@ -17,16 +17,18 @@ The table behind the earlier plot-level results repeated plots: 114,587 rows hel
 | Version | DOI | Contents |
 |---|---|---|
 | Concept, v1 and v2 | [10.5281/zenodo.20515034](https://doi.org/10.5281/zenodo.20515034) | v1.0.0 and v2.0.0 |
-| Concept, v3 | [10.5281/zenodo.20763196](https://doi.org/10.5281/zenodo.20763196) | v3.0.0 and v3.1.0 |
+| Concept, v3 | [10.5281/zenodo.20763196](https://doi.org/10.5281/zenodo.20763196) | v3.0.0, v3.1.0 and v3.1.1 |
 | v1.0.0 | [10.5281/zenodo.20515035](https://doi.org/10.5281/zenodo.20515035) | SICOND-target v3 and v4 surfaces |
 | v2.0.0 | [10.5281/zenodo.20663652](https://doi.org/10.5281/zenodo.20663652) | 1 km ESI v6 surface + MOD17A3HGF NPP at 500 m + documentation |
 | **v3.0.0** | **[10.5281/zenodo.20763197](https://doi.org/10.5281/zenodo.20763197)** | **Asym v9 corrective surface at 30 m (forest-masked and unmasked), parent material 30 m CONUS overlay, trained ranger model object, release notes** |
 | v3.1.0 | [10.5281/zenodo.20960462](https://doi.org/10.5281/zenodo.20960462) | See the record. The manuscript draft in it carries retired results |
+| **v3.1.1** | **[10.5281/zenodo.25566204](https://doi.org/10.5281/zenodo.25566204)** | **Three-component CSPI at 30 m, corrected forest-masked asymptote raster, manuscript draft removed. Use this version** |
+| ISP v1.0.0 | [10.5281/zenodo.25636210](https://doi.org/10.5281/zenodo.25636210) | Integrated site productivity index for North America at 30 m. All versions: [10.5281/zenodo.25636209](https://doi.org/10.5281/zenodo.25636209). See [`analyses/open_site_quality_30m/`](analyses/open_site_quality_30m/README.md) |
 | Analytical chain v1.0.0 | [10.5281/zenodo.20693106](https://doi.org/10.5281/zenodo.20693106) | Analysis CSVs and supplementary tables. The plot-level comparisons in it are retired |
 
 ## v3.0.0 deposit contents
 
-> **Known limits, December 2026.** Asym v9 has values on 34% of forest area and 16% of land area, because it was predicted only where the parent material overlay has a class. Coverage is near zero in New England, New Jersey, Kentucky, Illinois and Indiana. The file labeled forest-masked is not masked: its values match the unmasked file at every one of 17.2 million pixels compared. See [`v9_coverage_state.csv`](analyses/audit_20261223/results/v9_coverage_state.csv).
+> **Known limits, December 2026.** Asym v9 has values on 34% of forest area and 16% of land area, because it was predicted only where the parent material overlay has a class. Coverage is near zero in New England, New Jersey, Kentucky, Illinois and Indiana. The file labeled forest-masked is not masked: its values match the unmasked file at every one of 17.2 million pixels compared. Version 3.1.1 replaces it with a masked file. See [`v9_coverage_state.csv`](analyses/audit_20261223/results/v9_coverage_state.csv).
 
 - `ASYM_V9_CONUS_30m_fm.tif` (6.7 GB): labeled forest-masked (Hansen tree cover 2000 ≥ 30%) but identical in value to the unmasked file.
 - `ASYM_V9_CONUS_30m.tif` (unmasked, 13 GB): for reforestation planning. Non-forest pixels carry model-estimated potential mature carrying capacity given local environmental conditions.

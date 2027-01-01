@@ -2,7 +2,7 @@
 
 ![ISP maps](isp_maps.png)
 
-The maps are in Zenodo draft 25636210, not yet published. Plans and scripts: first build in this folder, joint index and red team in `integrated/`, wall-to-wall build and final red team in `wall_to_wall/`, step order in `RUN_ORDER.md`.
+The maps are published on Zenodo: [10.5281/zenodo.25636210](https://doi.org/10.5281/zenodo.25636210) (version 1.0.0), or [10.5281/zenodo.25636209](https://doi.org/10.5281/zenodo.25636209) for the latest version. Plans and scripts: first build in this folder, joint index and red team in `integrated/`, wall-to-wall build and final red team in `wall_to_wall/`, step order in `RUN_ORDER.md`.
 
 ISP covers all land in the lower 48 states, Alaska, Canada and Mexico, forest or not. Only permanent water and ice are blank. Land too cold for trees has values but is flagged, and they should not be used. Version 1.0.0, 31 December 2026. Provisional.
 
